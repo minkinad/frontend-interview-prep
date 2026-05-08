@@ -1,0 +1,104 @@
+"use client";
+
+import { useMemo, useState } from "react";
+import Link from "next/link";
+import { ArrowRight, Eye, RotateCcw, Star } from "lucide-react";
+import { useProgressStore } from "@/features/progress/model/progress-store";
+import { Button } from "@/shared/components/ui/button";
+import { Card, CardContent, CardHeader, CardTitle } from "@/shared/components/ui/card";
+import { topicMeta } from "@/shared/content/topics";
+import type { InterviewQuestion } from "@/shared/types/content";
+
+export function InterviewSession({ questions }: { questions: InterviewQuestion[] }) {
+  const [index, setIndex] = useState(0);
+  const [revealed, setRevealed] = useState(false);
+  const markRevealed = useProgressStore((state) => state.markRevealed);
+  const rateQuestion = useProgressStore((state) => state.rateQuestion);
+
+  const activeQuestion = questions[index];
+
+  const progress = useMemo(() => Math.round(((index + 1) / questions.length) * 100), [index, questions.length]);
+
+  function handleReveal() {
+    setRevealed(true);
+    markRevealed(activeQuestion.slug);
+  }
+
+  function handleNext() {
+    setRevealed(false);
+    setIndex((current) => (current + 1) % questions.length);
+  }
+
+  function handleRestart() {
+    setIndex(0);
+    setRevealed(false);
+  }
+
+  return (
+    <div className="grid gap-6">
+      <Card>
+        <CardHeader className="flex flex-col gap-6 lg:flex-row lg:items-end lg:justify-between">
+          <div className="space-y-3">
+            <p className="text-sm text-muted-foreground">
+              {index + 1} / {questions.length} questions · {progress}% complete
+            </p>
+            <CardTitle className="max-w-3xl text-2xl">{activeQuestion.question}</CardTitle>
+            <div className="flex flex-wrap gap-2 text-sm text-muted-foreground">
+              <span>{topicMeta[activeQuestion.category].title}</span>
+              <span>•</span>
+              <span>{activeQuestion.difficulty}</span>
+            </div>
+          </div>
+          <div className="flex gap-3">
+            <Button variant="outline" onClick={handleRestart}>
+              <RotateCcw className="size-4" />
+              Restart
+            </Button>
+            <Button asChild variant="ghost">
+              <Link href={activeQuestion.url}>Open full article</Link>
+            </Button>
+          </div>
+        </CardHeader>
+        <CardContent className="space-y-6">
+          {revealed ? (
+            <div className="rounded-2xl border border-border bg-secondary/30 p-5">
+              <p className="text-sm uppercase tracking-[0.2em] text-muted-foreground">Answer</p>
+              <p className="mt-3 text-base leading-7 text-foreground/90">{activeQuestion.answer}</p>
+            </div>
+          ) : (
+            <div className="rounded-2xl border border-dashed border-border p-6 text-muted-foreground">
+              Reveal the answer after you articulate your reasoning out loud.
+            </div>
+          )}
+
+          <div className="flex flex-wrap gap-3">
+            {!revealed ? (
+              <Button onClick={handleReveal}>
+                <Eye className="size-4" />
+                Reveal answer
+              </Button>
+            ) : null}
+            <Button variant="outline" onClick={handleNext}>
+              Next question
+              <ArrowRight className="size-4" />
+            </Button>
+          </div>
+
+          {revealed ? (
+            <div className="space-y-3">
+              <p className="text-sm text-muted-foreground">Self-rate how confidently you could explain this in an interview.</p>
+              <div className="flex flex-wrap gap-2">
+                {[1, 2, 3, 4, 5].map((rating) => (
+                  <Button key={rating} variant="secondary" onClick={() => rateQuestion(activeQuestion.slug, rating)}>
+                    <Star className="size-4" />
+                    {rating}
+                  </Button>
+                ))}
+              </div>
+            </div>
+          ) : null}
+        </CardContent>
+      </Card>
+    </div>
+  );
+}
