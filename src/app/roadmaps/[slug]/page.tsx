@@ -1,9 +1,13 @@
+import Link from "next/link";
+import { ArrowRight } from "lucide-react";
 import { notFound } from "next/navigation";
 import { Breadcrumbs } from "@/features/content/components/breadcrumbs";
 import { PageShell } from "@/shared/components/layout/page-shell";
 import { Badge } from "@/shared/components/ui/badge";
+import { Button } from "@/shared/components/ui/button";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/shared/components/ui/card";
 import { getRoadmap, roadmaps } from "@/shared/content/roadmaps";
+import { topicMeta } from "@/shared/content/topics";
 
 export async function generateStaticParams() {
   return roadmaps.map((roadmap) => ({ slug: roadmap.slug }));
@@ -70,8 +74,18 @@ export default async function RoadmapDetailPage({ params }: { params: Promise<{ 
               <div className="flex flex-wrap gap-2">
                 {stage.categories.map((category) => (
                   <Badge key={category} variant="outline">
-                    {category}
+                    {topicMeta[category].title}
                   </Badge>
+                ))}
+              </div>
+              <div className="flex flex-wrap gap-2">
+                {stage.categories.map((category) => (
+                  <Button key={category} asChild variant="outline" size="sm">
+                    <Link href={`/topics/${category}`}>
+                      Open {topicMeta[category].title}
+                      <ArrowRight className="size-4" />
+                    </Link>
+                  </Button>
                 ))}
               </div>
               <ul className="space-y-2 text-sm text-muted-foreground">

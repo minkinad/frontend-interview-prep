@@ -1,5 +1,8 @@
+import Link from "next/link";
+import { ArrowRight } from "lucide-react";
 import { PageShell } from "@/shared/components/layout/page-shell";
 import { Breadcrumbs } from "@/features/content/components/breadcrumbs";
+import { Button } from "@/shared/components/ui/button";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/shared/components/ui/card";
 import { roadmaps } from "@/shared/content/roadmaps";
 
@@ -20,12 +23,12 @@ export default function RoadmapsPage() {
       </div>
       <div className="grid gap-5 lg:grid-cols-2">
         {roadmaps.map((roadmap) => (
-          <Card key={roadmap.slug}>
+          <Card key={roadmap.slug} className="flex h-full flex-col transition-colors hover:border-primary/40">
             <CardHeader>
               <CardTitle>{roadmap.title}</CardTitle>
               <CardDescription>{roadmap.audience}</CardDescription>
             </CardHeader>
-            <CardContent className="space-y-4">
+            <CardContent className="mt-auto space-y-4">
               <p className="text-sm text-muted-foreground">{roadmap.summary}</p>
               <div className="space-y-3">
                 {roadmap.stages.map((stage) => (
@@ -35,6 +38,12 @@ export default function RoadmapsPage() {
                   </div>
                 ))}
               </div>
+              <Button asChild variant="outline" className="w-full">
+                <Link href={`/roadmaps/${roadmap.slug}`}>
+                  Open roadmap
+                  <ArrowRight className="size-4" />
+                </Link>
+              </Button>
             </CardContent>
           </Card>
         ))}

@@ -1,5 +1,8 @@
+import Link from "next/link";
+import { ArrowRight } from "lucide-react";
 import { Breadcrumbs } from "@/features/content/components/breadcrumbs";
 import { PageShell } from "@/shared/components/layout/page-shell";
+import { Button } from "@/shared/components/ui/button";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/shared/components/ui/card";
 import { getCategoryStats } from "@/shared/content/loader";
 
@@ -22,14 +25,22 @@ export default async function TopicsPage() {
       </div>
       <div className="grid gap-5 md:grid-cols-2 xl:grid-cols-3">
         {categories.map((category) => (
-          <Card key={category.category}>
+          <Card key={category.category} className="flex h-full flex-col transition-colors hover:border-primary/40">
             <CardHeader>
               <CardTitle>{category.title}</CardTitle>
               <CardDescription>{category.description}</CardDescription>
             </CardHeader>
-            <CardContent className="space-y-2 text-sm text-muted-foreground">
-              <p>{category.count} total questions</p>
-              <p>{category.seniorCount} senior-level prompts</p>
+            <CardContent className="mt-auto space-y-4">
+              <div className="space-y-2 text-sm text-muted-foreground">
+                <p>{category.count} total questions</p>
+                <p>{category.seniorCount} senior-level prompts</p>
+              </div>
+              <Button asChild variant="outline" className="w-full">
+                <Link href={`/topics/${category.category}`}>
+                  Open topics
+                  <ArrowRight className="size-4" />
+                </Link>
+              </Button>
             </CardContent>
           </Card>
         ))}

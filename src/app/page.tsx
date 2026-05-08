@@ -56,7 +56,7 @@ export default async function HomePage() {
           />
           <div className="grid gap-4 md:grid-cols-2">
             {categoryStats.slice(0, 6).map((category) => (
-              <Card key={category.category}>
+              <Card key={category.category} className="flex h-full flex-col transition-colors hover:border-primary/40">
                 <CardHeader>
                   <CardTitle className="flex items-center justify-between text-lg">
                     {category.title}
@@ -64,6 +64,14 @@ export default async function HomePage() {
                   </CardTitle>
                   <CardDescription>{category.description}</CardDescription>
                 </CardHeader>
+                <CardContent className="mt-auto">
+                  <Button asChild variant="outline" className="w-full">
+                    <Link href={`/topics/${category.category}`}>
+                      Open topics
+                      <ArrowRight className="size-4" />
+                    </Link>
+                  </Button>
+                </CardContent>
               </Card>
             ))}
           </div>
