@@ -12,6 +12,8 @@
   <img src="https://img.shields.io/badge/Question%20Bank-65%20MDX%20Entries-0F172A" alt="65 MDX Entries" />
   <img src="https://img.shields.io/badge/Static%20Pages-87%20Generated-1D4ED8" alt="87 Generated Pages" />
   <img src="https://img.shields.io/badge/Search-Client%20Side-0A7F5A" alt="Client Side Search" />
+  <img src="https://img.shields.io/badge/UI-Bilingual%20EN%2FRU-2563EB" alt="Bilingual EN/RU UI" />
+  <img src="https://img.shields.io/badge/Layout-Mobile%20Responsive-0F766E" alt="Mobile Responsive Layout" />
   <img src="https://img.shields.io/badge/Theme-Dark%20Mode%20First-111827" alt="Dark Mode First" />
 </p>
 
@@ -45,8 +47,12 @@ The product is designed as an engineering tool for deliberate interview preparat
 
 - Roadmaps for `Junior`, `Junior+`, `Middle`, and `Senior`
 - Topic library grouped by discipline
+- Explicit navigation from topic and roadmap cards into underlying material
+- Roadmap stages linked directly to topic categories
 - Interview mode with hidden answers, reveal flow, self-rating, and next-question progression
 - Full-text client-side search over the static question corpus
+- Bilingual interface with `English` / `Русский` switch persisted in `localStorage`
+- Responsive mobile layout with compact header, mobile nav, and stacked actions
 - Difficulty badges, reading time, breadcrumbs, syntax highlighting, copy-code button, and reading progress
 - Dark-mode-first UI with smooth theme transition
 - Local progress persistence via `localStorage`
@@ -74,7 +80,7 @@ src/
 ├── app/                  # App Router pages, metadata routes, global styles
 ├── entities/             # Domain-facing UI and models
 ├── features/             # Product features: home, interview, progress, search, content
-└── shared/               # UI primitives, content loader, config, utilities, types
+└── shared/               # UI primitives, content loader, config, i18n, utilities, types
 ```
 
 High-level responsibilities:
@@ -85,6 +91,8 @@ High-level responsibilities:
   user-facing behavior and composed feature UIs
 - `src/shared/content`
   typed MDX pipeline, content loading, category metadata, roadmaps
+- `src/shared/i18n`
+  client-side language provider and lightweight localized text helpers
 - `content/`
   interview questions and deep-dive notes in MDX
 
@@ -224,15 +232,18 @@ The content pipeline is also validated during build through:
 
 ## UI Notes
 
-The interface is dark-mode first and tuned toward a professional engineering aesthetic:
+The interface is dark-mode first, bilingual, and tuned toward a professional engineering aesthetic:
 
 - generous spacing
+- responsive layout behavior from phone to desktop
+- mobile-safe navigation and action groups
 - keyboard-friendly navigation
 - low-noise motion
 - readable typography
 - minimal decorative effects
 
 Theme switching uses a smooth transition rather than an abrupt palette swap.
+Language switching is client-side and persisted locally.
 
 ## Why This Project Exists
 
@@ -262,7 +273,9 @@ Key entry points:
 - [package.json](/home/minkin/minkingithub/frontend_pred/package.json)
 - [next.config.mjs](/home/minkin/minkingithub/frontend_pred/next.config.mjs)
 - [src/app/page.tsx](/home/minkin/minkingithub/frontend_pred/src/app/page.tsx)
+- [src/shared/components/layout/site-header.tsx](/home/minkin/minkingithub/frontend_pred/src/shared/components/layout/site-header.tsx)
 - [src/shared/content/loader.ts](/home/minkin/minkingithub/frontend_pred/src/shared/content/loader.ts)
+- [src/shared/i18n/language-provider.tsx](/home/minkin/minkingithub/frontend_pred/src/shared/i18n/language-provider.tsx)
 - [src/features/interview/components/interview-session.tsx](/home/minkin/minkingithub/frontend_pred/src/features/interview/components/interview-session.tsx)
 - [src/features/search/components/search-panel.tsx](/home/minkin/minkingithub/frontend_pred/src/features/search/components/search-panel.tsx)
 - [src/features/progress/model/progress-store.ts](/home/minkin/minkingithub/frontend_pred/src/features/progress/model/progress-store.ts)
