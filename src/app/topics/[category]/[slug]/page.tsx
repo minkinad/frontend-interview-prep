@@ -8,6 +8,7 @@ import { PageShell } from "@/shared/components/layout/page-shell";
 import { Badge } from "@/shared/components/ui/badge";
 import { getAllQuestions, getQuestionBySlug } from "@/shared/content/loader";
 import { topicMeta } from "@/shared/content/topics";
+import { LocalizedText } from "@/shared/i18n/localized-text";
 
 export async function generateStaticParams() {
   const questions = await getAllQuestions();
@@ -57,9 +58,9 @@ export default async function TopicDetailPage({
       <PageShell className="space-y-10">
         <Breadcrumbs
           items={[
-            { href: "/", label: "Home" },
-            { href: "/topics", label: "Topics" },
-            { href: `/topics/${question.category}`, label: topicMeta[question.category].title },
+            { href: "/", label: <LocalizedText en="Home" ru="Главная" /> },
+            { href: "/topics", label: <LocalizedText en="Topics" ru="Темы" /> },
+            { href: `/topics/${question.category}`, label: <LocalizedText en={topicMeta[question.category].title} ru={topicMeta[question.category].titleRu} /> },
             { label: question.title },
           ]}
         />
@@ -67,9 +68,9 @@ export default async function TopicDetailPage({
           <article className="min-w-0">
             <div className="space-y-6 border-b border-border pb-8">
               <div className="flex flex-wrap gap-2">
-                <Badge variant="outline">{topicMeta[question.category].title}</Badge>
+                <Badge variant="outline"><LocalizedText en={topicMeta[question.category].title} ru={topicMeta[question.category].titleRu} /></Badge>
                 <DifficultyBadge difficulty={question.difficulty} />
-                <Badge variant="outline">{question.readingTimeText}</Badge>
+                <Badge variant="outline"><LocalizedText en={question.readingTimeText} ru={`${question.readingTimeMinutes} мин чтения`} /></Badge>
               </div>
               <div className="space-y-4">
                 <h1 className="max-w-4xl text-4xl font-semibold tracking-tight">{question.title}</h1>

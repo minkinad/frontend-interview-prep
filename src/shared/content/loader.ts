@@ -145,7 +145,9 @@ export async function getCategoryStats() {
     return {
       category,
       title: topicMeta[category].title,
+      titleRu: topicMeta[category].titleRu,
       description: topicMeta[category].description,
+      descriptionRu: topicMeta[category].descriptionRu,
       count: items.length,
       seniorCount: items.filter((item) => item.difficulty === "senior").length,
     };

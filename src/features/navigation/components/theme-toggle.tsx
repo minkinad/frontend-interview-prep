@@ -4,10 +4,12 @@ import * as React from "react";
 import { MoonStar, SunMedium } from "lucide-react";
 import { useTheme } from "next-themes";
 import { Button } from "@/shared/components/ui/button";
+import { useLanguage } from "@/shared/i18n/language-provider";
 import { cn } from "@/shared/lib/utils";
 
 export function ThemeToggle() {
   const { resolvedTheme, setTheme } = useTheme();
+  const { language } = useLanguage();
   const timeoutRef = React.useRef<number | null>(null);
 
   React.useEffect(() => {
@@ -37,7 +39,7 @@ export function ThemeToggle() {
 
   return (
     <Button
-      aria-label="Toggle color theme"
+      aria-label={language === "ru" ? "Переключить тему" : "Toggle color theme"}
       size="icon"
       variant="ghost"
       onClick={handleToggleTheme}

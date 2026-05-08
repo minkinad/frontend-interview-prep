@@ -7,6 +7,7 @@ import { useProgressStore } from "@/features/progress/model/progress-store";
 import { Button } from "@/shared/components/ui/button";
 import { Card, CardContent, CardHeader, CardTitle } from "@/shared/components/ui/card";
 import { topicMeta } from "@/shared/content/topics";
+import { useLanguage } from "@/shared/i18n/language-provider";
 import type { InterviewQuestion } from "@/shared/types/content";
 
 export function InterviewSession({ questions }: { questions: InterviewQuestion[] }) {
@@ -14,6 +15,7 @@ export function InterviewSession({ questions }: { questions: InterviewQuestion[]
   const [revealed, setRevealed] = useState(false);
   const markRevealed = useProgressStore((state) => state.markRevealed);
   const rateQuestion = useProgressStore((state) => state.rateQuestion);
+  const { language } = useLanguage();
 
   const activeQuestion = questions[index];
 
@@ -40,11 +42,11 @@ export function InterviewSession({ questions }: { questions: InterviewQuestion[]
         <CardHeader className="flex flex-col gap-6 lg:flex-row lg:items-end lg:justify-between">
           <div className="space-y-3">
             <p className="text-sm text-muted-foreground">
-              {index + 1} / {questions.length} questions · {progress}% complete
+              {index + 1} / {questions.length} {language === "ru" ? "вопросов" : "questions"} · {progress}% {language === "ru" ? "завершено" : "complete"}
             </p>
             <CardTitle className="max-w-3xl text-2xl">{activeQuestion.question}</CardTitle>
             <div className="flex flex-wrap gap-2 text-sm text-muted-foreground">
-              <span>{topicMeta[activeQuestion.category].title}</span>
+              <span>{language === "ru" ? topicMeta[activeQuestion.category].titleRu : topicMeta[activeQuestion.category].title}</span>
               <span>•</span>
               <span>{activeQuestion.difficulty}</span>
             </div>
@@ -52,22 +54,24 @@ export function InterviewSession({ questions }: { questions: InterviewQuestion[]
           <div className="flex gap-3">
             <Button variant="outline" onClick={handleRestart}>
               <RotateCcw className="size-4" />
-              Restart
+              {language === "ru" ? "Сначала" : "Restart"}
             </Button>
             <Button asChild variant="ghost">
-              <Link href={activeQuestion.url}>Open full article</Link>
+              <Link href={activeQuestion.url}>{language === "ru" ? "Открыть полный материал" : "Open full article"}</Link>
             </Button>
           </div>
         </CardHeader>
         <CardContent className="space-y-6">
           {revealed ? (
             <div className="rounded-2xl border border-border bg-secondary/30 p-5">
-              <p className="text-sm uppercase tracking-[0.2em] text-muted-foreground">Answer</p>
+              <p className="text-sm uppercase tracking-[0.2em] text-muted-foreground">{language === "ru" ? "Ответ" : "Answer"}</p>
               <p className="mt-3 text-base leading-7 text-foreground/90">{activeQuestion.answer}</p>
             </div>
           ) : (
             <div className="rounded-2xl border border-dashed border-border p-6 text-muted-foreground">
-              Reveal the answer after you articulate your reasoning out loud.
+              {language === "ru"
+                ? "Сначала проговори решение вслух, потом открой ответ."
+                : "Reveal the answer after you articulate your reasoning out loud."}
             </div>
           )}
 
@@ -75,18 +79,22 @@ export function InterviewSession({ questions }: { questions: InterviewQuestion[]
             {!revealed ? (
               <Button onClick={handleReveal}>
                 <Eye className="size-4" />
-                Reveal answer
+                {language === "ru" ? "Показать ответ" : "Reveal answer"}
               </Button>
             ) : null}
             <Button variant="outline" onClick={handleNext}>
-              Next question
+              {language === "ru" ? "Следующий вопрос" : "Next question"}
               <ArrowRight className="size-4" />
             </Button>
           </div>
 
           {revealed ? (
             <div className="space-y-3">
-              <p className="text-sm text-muted-foreground">Self-rate how confidently you could explain this in an interview.</p>
+              <p className="text-sm text-muted-foreground">
+                {language === "ru"
+                  ? "Оцени, насколько уверенно ты смог бы объяснить это на интервью."
+                  : "Self-rate how confidently you could explain this in an interview."}
+              </p>
               <div className="flex flex-wrap gap-2">
                 {[1, 2, 3, 4, 5].map((rating) => (
                   <Button key={rating} variant="secondary" onClick={() => rateQuestion(activeQuestion.slug, rating)}>

@@ -1,3 +1,4 @@
+import type { ReactNode } from "react";
 import { Badge } from "@/shared/components/ui/badge";
 
 export function SectionHeading({
@@ -5,9 +6,9 @@ export function SectionHeading({
   title,
   description,
 }: {
-  eyebrow: string;
-  title: string;
-  description: string;
+  eyebrow: ReactNode;
+  title: ReactNode;
+  description: ReactNode;
 }) {
   return (
     <div className="max-w-3xl space-y-4">

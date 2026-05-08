@@ -1,10 +1,11 @@
 import Link from "next/link";
+import type { ReactNode } from "react";
 import { ChevronRight } from "lucide-react";
 import { cn } from "@/shared/lib/utils";
 
 type BreadcrumbItem = {
   href?: string;
-  label: string;
+  label: ReactNode;
 };
 
 export function Breadcrumbs({
@@ -19,7 +20,7 @@ export function Breadcrumbs({
       {items.map((item, index) => {
         const isLast = index === items.length - 1;
         return (
-          <span key={`${item.label}-${index}`} className="inline-flex items-center gap-2">
+          <span key={`${item.href || "item"}-${index}`} className="inline-flex items-center gap-2">
             {item.href && !isLast ? (
               <Link href={item.href} className="transition-colors hover:text-foreground">
                 {item.label}

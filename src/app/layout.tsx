@@ -2,21 +2,22 @@ import type { Metadata } from "next";
 import "./globals.css";
 import { SiteFooter } from "@/shared/components/layout/site-footer";
 import { SiteHeader } from "@/shared/components/layout/site-header";
+import { LanguageProvider } from "@/shared/i18n/language-provider";
 import { ThemeProvider } from "@/shared/components/ui/theme-provider";
 import { siteConfig } from "@/shared/config/site";
 
 export const metadata: Metadata = {
   metadataBase: new URL(siteConfig.url),
   title: {
-    default: siteConfig.name,
-    template: `%s | ${siteConfig.shortName}`,
+    default: siteConfig.name.en,
+    template: `%s | ${siteConfig.shortName.en}`,
   },
-  description: siteConfig.description,
+  description: siteConfig.description.en,
   openGraph: {
-    title: siteConfig.name,
-    description: siteConfig.description,
+    title: siteConfig.name.en,
+    description: siteConfig.description.en,
     url: siteConfig.url,
-    siteName: siteConfig.name,
+    siteName: siteConfig.name.en,
     locale: "en_US",
     type: "website",
     images: [
@@ -24,14 +25,14 @@ export const metadata: Metadata = {
         url: siteConfig.ogImage,
         width: 1200,
         height: 630,
-        alt: siteConfig.name,
+        alt: siteConfig.name.en,
       },
     ],
   },
   twitter: {
     card: "summary_large_image",
-    title: siteConfig.name,
-    description: siteConfig.description,
+    title: siteConfig.name.en,
+    description: siteConfig.description.en,
     images: [siteConfig.ogImage],
   },
   alternates: {
@@ -49,11 +50,13 @@ export default function RootLayout({
     <html lang="en" suppressHydrationWarning>
       <body className="min-h-screen font-sans">
         <ThemeProvider>
-          <div className="flex min-h-screen flex-col">
-            <SiteHeader />
-            <main className="flex-1">{children}</main>
-            <SiteFooter />
-          </div>
+          <LanguageProvider>
+            <div className="flex min-h-screen flex-col">
+              <SiteHeader />
+              <main className="flex-1">{children}</main>
+              <SiteFooter />
+            </div>
+          </LanguageProvider>
         </ThemeProvider>
       </body>
     </html>

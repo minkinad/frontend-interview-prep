@@ -4,6 +4,7 @@ import { QuestionCard } from "@/entities/question/ui/question-card";
 import { PageShell } from "@/shared/components/layout/page-shell";
 import { getQuestionsByCategory } from "@/shared/content/loader";
 import { topicMeta } from "@/shared/content/topics";
+import { LocalizedText } from "@/shared/i18n/localized-text";
 import { topicCategories } from "@/shared/types/content";
 
 export async function generateStaticParams() {
@@ -38,14 +39,14 @@ export default async function TopicCategoryPage({ params }: { params: Promise<{ 
     <PageShell className="space-y-10">
       <Breadcrumbs
         items={[
-          { href: "/", label: "Home" },
-          { href: "/topics", label: "Topics" },
-          { label: meta.title },
+          { href: "/", label: <LocalizedText en="Home" ru="Главная" /> },
+          { href: "/topics", label: <LocalizedText en="Topics" ru="Темы" /> },
+          { label: <LocalizedText en={meta.title} ru={meta.titleRu} /> },
         ]}
       />
       <div className="space-y-3">
-        <h1 className="text-4xl font-semibold tracking-tight">{meta.title}</h1>
-        <p className="max-w-3xl text-lg leading-8 text-muted-foreground">{meta.description}</p>
+        <h1 className="text-4xl font-semibold tracking-tight"><LocalizedText en={meta.title} ru={meta.titleRu} /></h1>
+        <p className="max-w-3xl text-lg leading-8 text-muted-foreground"><LocalizedText en={meta.description} ru={meta.descriptionRu} /></p>
       </div>
       <div className="grid gap-4 md:grid-cols-2 xl:grid-cols-3">
         {questions.map((question) => (
