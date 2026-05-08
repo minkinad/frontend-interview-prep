@@ -8,9 +8,9 @@ import { Button } from "@/shared/components/ui/button";
 import { Card, CardContent, CardHeader, CardTitle } from "@/shared/components/ui/card";
 import { topicMeta } from "@/shared/content/topics";
 import { useLanguage } from "@/shared/i18n/language-provider";
-import type { InterviewQuestion } from "@/shared/types/content";
+import type { InterviewPrompt } from "@/shared/types/content";
 
-export function InterviewSession({ questions }: { questions: InterviewQuestion[] }) {
+export function InterviewSession({ questions }: { questions: InterviewPrompt[] }) {
   const [index, setIndex] = useState(0);
   const [revealed, setRevealed] = useState(false);
   const markRevealed = useProgressStore((state) => state.markRevealed);

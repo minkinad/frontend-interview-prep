@@ -1,7 +1,3 @@
-"use client";
-
-import { useLanguage } from "@/shared/i18n/language-provider";
-
 export function LocalizedText({
   en,
   ru,
@@ -9,7 +5,10 @@ export function LocalizedText({
   en: string;
   ru: string;
 }) {
-  const { language } = useLanguage();
-
-  return <>{language === "ru" ? ru : en}</>;
+  return (
+    <>
+      <span className="lang-en">{en}</span>
+      <span className="lang-ru">{ru}</span>
+    </>
+  );
 }

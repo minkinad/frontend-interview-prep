@@ -12,7 +12,7 @@ import { z } from "zod";
 import { getMDXComponents } from "@/shared/content/mdx-components";
 import { questionFrontmatterSchema, topicCategorySchema } from "@/shared/content/schema";
 import { topicMeta } from "@/shared/content/topics";
-import type { Frontmatter, InterviewQuestion, TopicCategory } from "@/shared/types/content";
+import type { Frontmatter, InterviewPrompt, QuestionSummary, TopicCategory } from "@/shared/types/content";
 
 const contentRoot = path.join(process.cwd(), "content");
 
@@ -76,16 +76,20 @@ function toQuestionSummary(args: {
   slug: string;
   frontmatter: Frontmatter;
   body: string;
-}): InterviewQuestion {
+}): QuestionSummary {
   const { category, slug, frontmatter, body } = args;
   const stats = readingTime(`${frontmatter.question}\n${frontmatter.answer}\n${body}`);
 
   return {
-    ...frontmatter,
+    title: frontmatter.title,
+    difficulty: frontmatter.difficulty,
+    tags: frontmatter.tags,
+    question: frontmatter.question,
+    answer: frontmatter.answer,
+    relatedTopics: frontmatter.relatedTopics,
     category,
     slug,
     url: `/topics/${category}/${slug}`,
-    content: body,
     readingTimeText: stats.text,
     readingTimeMinutes: Math.max(1, Math.round(stats.minutes)),
     excerpt: frontmatter.answer,
@@ -126,6 +130,8 @@ export const getQuestionBySlug = cache(async (category: string, slug: string) =>
 
   return {
     ...summary,
+    commonMistakes: compiled.frontmatter.commonMistakes,
+    followUpQuestions: compiled.frontmatter.followUpQuestions,
     frontmatter: compiled.frontmatter,
     mdx: compiled.content,
   };
@@ -170,7 +176,7 @@ export async function getSearchIndex() {
   }));
 }
 
-export async function getInterviewQueue(limit = 12) {
+export async function getInterviewQueue(limit = 12): Promise<InterviewPrompt[]> {
   const questions = await getAllQuestions();
   const systemDesignFirst = [...questions].sort((left, right) => {
     if (left.category === "system-design" && right.category !== "system-design") {
@@ -184,7 +190,14 @@ export async function getInterviewQueue(limit = 12) {
     return left.title.localeCompare(right.title);
   });
 
-  return systemDesignFirst.slice(0, limit);
+  return systemDesignFirst.slice(0, limit).map((question) => ({
+    slug: question.slug,
+    url: question.url,
+    question: question.question,
+    answer: question.answer,
+    category: question.category,
+    difficulty: question.difficulty,
+  }));
 }
 
 export function assertCategory(value: string): TopicCategory {

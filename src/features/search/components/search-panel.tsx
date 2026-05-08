@@ -1,6 +1,6 @@
 "use client";
 
-import { useDeferredValue, useMemo, useState } from "react";
+import { useDeferredValue, useEffect, useMemo, useState } from "react";
 import Link from "next/link";
 import { Search } from "lucide-react";
 import { DifficultyBadge } from "@/entities/question/ui/difficulty-badge";
@@ -23,10 +23,52 @@ type SearchRecord = {
   relatedTopics: string[];
 };
 
-export function SearchPanel({ items }: { items: SearchRecord[] }) {
+const searchIndexUrl = `${process.env.NEXT_PUBLIC_BASE_PATH ?? ""}/generated/search-index.json`;
+
+export function SearchPanel() {
   const [query, setQuery] = useState("");
+  const [items, setItems] = useState<SearchRecord[]>([]);
+  const [isLoading, setIsLoading] = useState(true);
+  const [hasError, setHasError] = useState(false);
   const deferredQuery = useDeferredValue(query);
   const { language } = useLanguage();
+
+  useEffect(() => {
+    let cancelled = false;
+
+    async function loadSearchIndex() {
+      try {
+        setIsLoading(true);
+        setHasError(false);
+
+        const response = await fetch(searchIndexUrl);
+
+        if (!response.ok) {
+          throw new Error(`Failed to load search index: ${response.status}`);
+        }
+
+        const payload = (await response.json()) as SearchRecord[];
+
+        if (!cancelled) {
+          setItems(payload);
+        }
+      } catch {
+        if (!cancelled) {
+          setHasError(true);
+        }
+      } finally {
+        if (!cancelled) {
+          setIsLoading(false);
+        }
+      }
+    }
+
+    loadSearchIndex();
+
+    return () => {
+      cancelled = true;
+    };
+  }, []);
 
   const results = useMemo(() => {
     const normalized = deferredQuery.trim().toLowerCase();
@@ -66,8 +108,24 @@ export function SearchPanel({ items }: { items: SearchRecord[] }) {
           className="pl-11"
         />
       </div>
+      {isLoading ? (
+        <Card>
+          <CardContent className="p-5 text-sm text-muted-foreground">
+            {language === "ru" ? "Загружаем индекс поиска..." : "Loading search index..."}
+          </CardContent>
+        </Card>
+      ) : null}
+      {hasError ? (
+        <Card>
+          <CardContent className="p-5 text-sm text-destructive">
+            {language === "ru"
+              ? "Не удалось загрузить индекс поиска."
+              : "Failed to load the search index."}
+          </CardContent>
+        </Card>
+      ) : null}
       <div className="grid gap-4">
-        {results.map((item) => (
+        {!isLoading && !hasError && results.map((item) => (
           <Card key={item.url}>
             <CardContent className="flex flex-col gap-4 p-5">
               <div className="flex flex-wrap items-center gap-2">
@@ -90,6 +148,13 @@ export function SearchPanel({ items }: { items: SearchRecord[] }) {
             </CardContent>
           </Card>
         ))}
+        {!isLoading && !hasError && results.length === 0 ? (
+          <Card>
+            <CardContent className="p-5 text-sm text-muted-foreground">
+              {language === "ru" ? "По вашему запросу ничего не найдено." : "No results matched your query."}
+            </CardContent>
+          </Card>
+        ) : null}
       </div>
     </div>
   );

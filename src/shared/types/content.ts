@@ -25,12 +25,25 @@ export type Frontmatter = {
   relatedTopics: string[];
 };
 
-export type InterviewQuestion = Frontmatter & {
+export type QuestionSummary = Pick<
+  Frontmatter,
+  "title" | "difficulty" | "tags" | "question" | "answer" | "relatedTopics"
+> & {
   category: TopicCategory;
   slug: string;
   url: string;
-  content: string;
   readingTimeText: string;
   readingTimeMinutes: number;
   excerpt: string;
 };
+
+export type QuestionDetail = QuestionSummary &
+  Pick<Frontmatter, "commonMistakes" | "followUpQuestions"> & {
+    mdx: React.ReactNode;
+    frontmatter: Frontmatter;
+  };
+
+export type InterviewPrompt = Pick<
+  QuestionSummary,
+  "slug" | "url" | "question" | "answer" | "category" | "difficulty"
+>;

@@ -4,6 +4,8 @@
   "private": true,
   "packageManager": "pnpm@9.15.4",
   "scripts": {
+    "predev": "node scripts/generate-search-index.mjs",
+    "prebuild": "node scripts/generate-search-index.mjs",
     "dev": "next dev",
     "build": "next build",
     "start": "next start",

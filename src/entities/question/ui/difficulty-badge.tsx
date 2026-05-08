@@ -1,7 +1,5 @@
-"use client";
-
 import { Badge } from "@/shared/components/ui/badge";
-import { useLanguage } from "@/shared/i18n/language-provider";
+import { LocalizedText } from "@/shared/i18n/localized-text";
 import type { Difficulty } from "@/shared/types/content";
 
 const variantMap: Record<Difficulty, "outline" | "default" | "accent"> = {
@@ -12,8 +10,6 @@ const variantMap: Record<Difficulty, "outline" | "default" | "accent"> = {
 };
 
 export function DifficultyBadge({ difficulty }: { difficulty: Difficulty }) {
-  const { language } = useLanguage();
-
   const labelMap: Record<Difficulty, { en: string; ru: string }> = {
     junior: { en: "junior", ru: "junior" },
     "junior-plus": { en: "junior+", ru: "junior+" },
@@ -21,5 +17,9 @@ export function DifficultyBadge({ difficulty }: { difficulty: Difficulty }) {
     senior: { en: "senior", ru: "senior" },
   };
 
-  return <Badge variant={variantMap[difficulty]}>{labelMap[difficulty][language]}</Badge>;
+  return (
+    <Badge variant={variantMap[difficulty]}>
+      <LocalizedText en={labelMap[difficulty].en} ru={labelMap[difficulty].ru} />
+    </Badge>
+  );
 }

@@ -3,6 +3,7 @@ import "./globals.css";
 import { SiteFooter } from "@/shared/components/layout/site-footer";
 import { SiteHeader } from "@/shared/components/layout/site-header";
 import { LanguageProvider } from "@/shared/i18n/language-provider";
+import { defaultLanguage, languageStorageKey } from "@/shared/i18n/config";
 import { ThemeProvider } from "@/shared/components/ui/theme-provider";
 import { siteConfig } from "@/shared/config/site";
 
@@ -46,9 +47,22 @@ export default function RootLayout({
 }: Readonly<{
   children: React.ReactNode;
 }>) {
+  const languageBootstrapScript = `
+    try {
+      var language = localStorage.getItem('${languageStorageKey}');
+      var resolved = language === 'ru' || language === 'en' ? language : '${defaultLanguage}';
+      document.documentElement.lang = resolved;
+      document.documentElement.dataset.language = resolved;
+    } catch (error) {
+      document.documentElement.lang = '${defaultLanguage}';
+      document.documentElement.dataset.language = '${defaultLanguage}';
+    }
+  `;
+
   return (
     <html lang="en" suppressHydrationWarning>
       <body className="min-h-screen font-sans">
+        <script dangerouslySetInnerHTML={{ __html: languageBootstrapScript }} />
         <ThemeProvider>
           <LanguageProvider>
             <div className="flex min-h-screen flex-col">

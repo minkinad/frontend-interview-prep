@@ -84,6 +84,19 @@ html {
   scroll-behavior: smooth;
 }
 
+html:not([data-language]),
+html[data-language="en"] {
+  .lang-ru {
+    display: none;
+  }
+}
+
+html[data-language="ru"] {
+  .lang-en {
+    display: none;
+  }
+}
+
 @media (prefers-reduced-motion: no-preference) {
   html.theme-transition,
   html.theme-transition *,
