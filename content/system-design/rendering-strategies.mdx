@@ -1,0 +1,33 @@
+---
+title: Rendering Strategies
+difficulty: senior
+tags:
+  - system-design
+  - rendering
+  - nextjs
+question: How do you choose between CSR, SSR, SSG, streaming, and hybrid rendering for a frontend platform?
+answer: The choice depends on SEO requirements, personalization, freshness, latency budgets, and infrastructure constraints, so most serious products end up with hybrid rendering rather than one universal strategy.
+followUpQuestions:
+  - Which screens in a product can stay fully static?
+  - How does hydration cost change the tradeoff?
+  - When is client-side rendering still the right choice?
+commonMistakes:
+  - Presenting SSR as universally better than CSR.
+  - Ignoring bundle size and hydration cost after server render.
+  - Choosing one strategy for every route regardless of product needs.
+relatedTopics:
+  - hydration
+  - server-components
+  - caching-strategies
+---
+## Decision axes
+
+- SEO sensitivity
+- personalization depth
+- data freshness
+- time-to-content
+- time-to-interaction
+
+## Practical answer
+
+Marketing pages are often static. Searchable content may be static or SSR. Highly interactive authenticated tools may combine server rendering for shell content with client-heavy islands or route segments. Hybrid is normal.

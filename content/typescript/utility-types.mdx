@@ -1,0 +1,33 @@
+---
+title: Utility Types
+difficulty: middle
+tags:
+  - typescript
+  - utility-types
+  - api-design
+question: "How should utility types like `Pick`, `Omit`, `Partial`, and `Record` be used in production code?"
+answer: Utility types are useful for deriving focused variants of existing types, but they should preserve intent rather than hide weak domain modeling behind generic transformations.
+followUpQuestions:
+  - "Why can excessive `Partial` usage weaken invariants?"
+  - "When is `Record<string, T>` too broad?"
+  - "How would you refactor a type layer that overuses `Omit` chains?"
+commonMistakes:
+  - Reaching for utility types before designing domain types properly.
+  - "Using `Partial` for patch payloads without validating required fields elsewhere."
+  - Creating unreadable type aliases by stacking many transformations.
+relatedTopics:
+  - mapped-types
+  - generics
+  - state-management
+---
+## Production posture
+
+Utility types are best when they make the domain clearer:
+
+- `Pick` for view-specific data slices
+- `Omit` for UI layers that should not mutate server-owned fields
+- `Record` for keyed lookup tables with explicit key spaces
+
+## Senior angle
+
+If your types require many utility compositions to stay manageable, the underlying boundaries may be wrong. That is the interview-worthy insight.

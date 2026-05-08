@@ -1,0 +1,25 @@
+---
+title: Design System Boundaries
+difficulty: senior
+tags:
+  - architecture
+  - design-system
+  - scaling
+question: How do you keep a frontend design system useful without turning it into a bottleneck?
+answer: Keep the design system focused on shared primitives, tokens, accessibility guarantees, and composition rules, while leaving domain behavior in product code so the system stays stable and reusable instead of absorbing every product-specific variation.
+followUpQuestions:
+  - What belongs in the system package versus feature packages?
+  - How do you handle breaking changes across many consumers?
+  - When should teams intentionally escape the system?
+commonMistakes:
+  - Putting domain logic into the design system layer.
+  - Optimizing for maximum reuse at the cost of readability.
+  - Treating every one-off variation as a system concern.
+relatedTopics:
+  - microfrontends
+  - state-management
+  - dashboard-architecture
+---
+## Senior framing
+
+Healthy boundaries matter more than component count. A strong design system standardizes visual language and interaction primitives, but it should not become an abstract dumping ground for unrelated product behavior.

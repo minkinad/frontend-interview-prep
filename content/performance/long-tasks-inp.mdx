@@ -1,0 +1,36 @@
+---
+title: Long Tasks and INP
+difficulty: senior
+tags:
+  - performance
+  - inp
+  - responsiveness
+question: Why do long tasks hurt responsiveness, and how would you reduce INP problems in a frontend app?
+answer: Long tasks monopolize the main thread, delaying input handling, rendering, and feedback, so reducing INP requires breaking up expensive work, shrinking synchronous computation, and prioritizing user-triggered updates over non-urgent tasks.
+followUpQuestions:
+  - What kinds of work usually create long tasks in product UIs?
+  - How would you split CPU-heavy logic without losing correctness?
+  - When would a Web Worker be appropriate?
+commonMistakes:
+  - Treating INP as only a network problem.
+  - Measuring render count without checking main-thread blocking time.
+  - Optimizing one interaction while background tasks still starve input.
+relatedTopics:
+  - event-loop
+  - browser-lifecycle
+  - performance-optimization
+---
+## What interviewers want
+
+They want to hear that responsiveness is governed by main-thread availability. If the thread is busy with rendering, parsing, large loops, or heavy synchronous transformations, the browser cannot respond quickly.
+
+## Typical fixes
+
+- split work into smaller chunks
+- defer non-urgent updates
+- virtualize large views
+- move compute-heavy transformations off the main thread when appropriate
+
+## Strong answer
+
+Tie INP back to real UI behavior: delayed clicks, sluggish filter panels, laggy editors, and dashboards that freeze while recomputing large views.

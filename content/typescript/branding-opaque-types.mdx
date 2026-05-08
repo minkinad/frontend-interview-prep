@@ -1,0 +1,33 @@
+---
+title: Branding and Opaque Types
+difficulty: senior
+tags:
+  - typescript
+  - modeling
+  - safety
+question: When are branded or opaque types useful in frontend TypeScript codebases?
+answer: Branded types are useful when several values share the same runtime representation but different domain meaning, because they let you express stronger intent and reduce accidental mix-ups without changing emitted JavaScript.
+followUpQuestions:
+  - Which frontend domains benefit from stronger semantic identifiers?
+  - What are the limits of branding if runtime validation is missing?
+  - When is branding overkill compared with plain aliases or objects?
+commonMistakes:
+  - Assuming branded types create runtime enforcement by themselves.
+  - Branding everything instead of targeting high-risk domain boundaries.
+  - Using complex type tricks where clearer domain objects would be easier to maintain.
+relatedTopics:
+  - api-contract-modeling
+  - type-narrowing
+  - feature-boundaries
+---
+## Practical use cases
+
+Branding is helpful for values such as:
+
+- user IDs versus order IDs
+- sanitized HTML versus raw strings
+- validated route params versus unchecked text
+
+## Senior answer
+
+The right answer is balanced. Branding is most valuable when accidental interchange is genuinely costly, not as a blanket style rule.

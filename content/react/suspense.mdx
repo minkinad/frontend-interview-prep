@@ -1,0 +1,35 @@
+---
+title: Suspense
+difficulty: senior
+tags:
+  - react
+  - async
+  - rendering
+question: What does Suspense do in React, and where is it genuinely useful?
+answer: Suspense lets React coordinate async boundaries by showing fallback UI while data or code is not ready, which helps structure loading states and progressive rendering when used intentionally around slow boundaries.
+followUpQuestions:
+  - How is Suspense for code splitting different from data fetching patterns?
+  - What makes a fallback boundary too coarse?
+  - How does Suspense interact with streaming and server rendering?
+commonMistakes:
+  - Treating Suspense as just a loading spinner component.
+  - Wrapping huge app sections in one generic fallback.
+  - Using Suspense without understanding what is actually suspending.
+relatedTopics:
+  - hydration
+  - rendering
+  - server-components
+---
+## Interview-grade framing
+
+Suspense is a coordination primitive. It lets React pause a subtree until some dependency resolves and display fallback UI in the meantime.
+
+## Where it helps
+
+- route-level code splitting
+- progressive dashboard rendering
+- asynchronous boundaries with streaming SSR
+
+## Production nuance
+
+The quality of a Suspense strategy depends on boundary placement. Too small and you create loading noise. Too large and one slow dependency blocks too much UI.

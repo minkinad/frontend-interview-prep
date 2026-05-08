@@ -1,0 +1,29 @@
+---
+title: any vs unknown
+difficulty: middle
+tags:
+  - typescript
+  - safety
+  - api-design
+question: "What is the difference between `any` and `unknown`, and why does it matter in production TypeScript?"
+answer: "`any` disables type safety and lets unsafe operations flow through a codebase silently, while `unknown` forces narrowing before use, making it much safer at trust boundaries such as API responses, storage, and user input."
+followUpQuestions:
+  - "When is `any` still pragmatically acceptable?"
+  - "How would you narrow `unknown` safely?"
+  - "Why does unchecked `any` tend to spread through a large codebase?"
+commonMistakes:
+  - "Treating `unknown` as just a more annoying version of `any`."
+  - "Returning `any` from foundational utilities."
+  - Skipping validation at external boundaries.
+relatedTopics:
+  - utility-types
+  - discriminated-unions
+  - generics
+---
+## Practical rule
+
+Use `unknown` at trust boundaries, validate or narrow, then move into typed domain models. Reserve `any` for narrow escape hatches where you consciously accept the loss of safety.
+
+## Interview value
+
+This topic reveals whether a candidate treats TypeScript as a design tool or just a way to silence editor errors.

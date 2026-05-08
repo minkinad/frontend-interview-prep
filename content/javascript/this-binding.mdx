@@ -1,0 +1,38 @@
+---
+title: this Binding
+difficulty: middle
+tags:
+  - javascript
+  - functions
+  - runtime
+question: How does `this` binding work in JavaScript, and why does it still matter in frontend interviews?
+answer: "`this` is determined by how a function is called rather than where it is defined, except for arrow functions which capture `this` lexically, so understanding call-site semantics is still important when debugging handlers, methods, and interop code."
+followUpQuestions:
+  - "How do `call`, `apply`, and `bind` differ?"
+  - "Why do arrow functions behave differently from normal functions?"
+  - How can `this` bugs appear when methods are passed as callbacks?
+commonMistakes:
+  - Treating `this` as if it were lexical in all functions.
+  - Forgetting that class methods are not auto-bound by default.
+  - Overusing `bind` where clearer ownership or arrow functions would be simpler.
+relatedTopics:
+  - closures
+  - prototype-chain
+  - react
+---
+## Interview explanation
+
+`this` is resolved from invocation style. That means the same function can observe different `this` values depending on whether it was called as a method, with explicit binding, as a constructor, or as a plain function.
+
+## Why it still matters
+
+Modern React code uses `this` less than class-based code did, but frontend interviews still ask it because it reveals whether you understand JavaScript call semantics beneath framework abstractions. It also comes up in:
+
+- legacy codebases
+- browser API callbacks
+- class-based utilities
+- third-party library interop
+
+## Production signal
+
+A strong answer mentions that `this` is mostly a clarity and maintenance issue now. Engineers should prefer patterns that make ownership explicit rather than relying on tricky runtime binding behavior.

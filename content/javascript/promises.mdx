@@ -1,0 +1,38 @@
+---
+title: Promises
+difficulty: middle
+tags:
+  - javascript
+  - async
+  - api
+question: What problem do promises solve, and how should you reason about their lifecycle?
+answer: Promises represent the eventual completion or failure of an async operation, giving you a composable contract for sequencing, branching, and aggregating async work.
+followUpQuestions:
+  - What states and fates can a promise have?
+  - "What is the difference between `Promise.all` and `Promise.allSettled`?"
+  - Why do unhandled rejections matter in production?
+commonMistakes:
+  - Saying promises execute lazily when the underlying async operation already started.
+  - "Treating `then` chains as separate threads."
+  - Missing error propagation through chained handlers.
+relatedTopics:
+  - async-await
+  - event-loop
+  - caching-strategies
+---
+## Strong explanation
+
+A promise gives consumers a predictable interface: pending now, settled later. It helps replace inversion of control from callback-heavy code with explicit chaining and aggregation.
+
+## Interview angle
+
+You should be able to discuss:
+
+- creation versus consumption of promises
+- error bubbling
+- fan-out and fan-in patterns
+- cancellation gaps, because native promises are not cancelable by default
+
+## Production concerns
+
+In frontend systems, promises often model network, storage, and background work. Mature answers mention timeout strategy, retries, and how promise composition affects user-perceived latency.

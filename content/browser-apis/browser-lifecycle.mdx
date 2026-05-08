@@ -1,0 +1,25 @@
+---
+title: Browser Lifecycle and Rendering
+difficulty: middle
+tags:
+  - browser
+  - rendering
+  - dom
+question: What happens between JavaScript execution, style calculation, layout, paint, and composite in the browser?
+answer: The browser alternates between script execution and rendering work, recalculating style, layout, paint, and compositing as needed, which is why forced synchronous layout and layout thrashing can destroy responsiveness.
+followUpQuestions:
+  - What is a forced reflow?
+  - Why are read-write-read DOM access patterns expensive?
+  - How does this affect animation strategy?
+commonMistakes:
+  - Treating paint and layout as the same stage.
+  - Ignoring compositing as a distinct performance factor.
+  - Explaining browser rendering without connecting it to coding patterns.
+relatedTopics:
+  - event-loop
+  - performance-optimization
+  - rendering
+---
+## Production relevance
+
+This topic matters when debugging slow dashboards, animation jank, and heavy layout shifts. Engineers who understand the browser pipeline make better decisions about DOM reads, writes, and animation properties.

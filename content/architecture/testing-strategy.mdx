@@ -1,0 +1,34 @@
+---
+title: Frontend Testing Strategy
+difficulty: senior
+tags:
+  - architecture
+  - testing
+  - quality
+question: How do you design a frontend testing strategy that gives confidence without creating a slow, fragile test suite?
+answer: A strong testing strategy aligns test types with risk, using focused unit tests for pure logic, integration tests for feature behavior, and selective end-to-end tests for critical journeys so confidence grows where regressions would be expensive rather than where writing tests is merely easy.
+followUpQuestions:
+  - Which behaviors belong in integration tests instead of unit tests?
+  - Why do teams often overinvest in brittle end-to-end coverage?
+  - How should design-system components be tested differently from feature workflows?
+commonMistakes:
+  - Measuring success only by test count or coverage percentage.
+  - Writing tests tightly coupled to implementation details.
+  - Using end-to-end tests for every branch that cheaper layers could cover.
+relatedTopics:
+  - frontend-observability
+  - feature-boundaries
+  - accessibility-at-scale
+---
+## Practical model
+
+The goal is not maximum test volume. It is a portfolio of checks that catches meaningful regressions at acceptable cost.
+
+## Senior answer
+
+Good answers discuss:
+
+- risk-based coverage
+- speed and maintainability of the suite
+- contract tests around important boundaries
+- how test feedback fits into CI and release confidence

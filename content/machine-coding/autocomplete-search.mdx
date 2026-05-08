@@ -1,0 +1,32 @@
+---
+title: Autocomplete Search Machine Coding
+difficulty: middle
+tags:
+  - machine-coding
+  - react
+  - accessibility
+question: How would you implement an interview-ready autocomplete component under time pressure?
+answer: Start with a controlled input, debounced querying, keyboard navigation, accessible active-option semantics, loading and empty states, and clear separation between data fetching logic and presentational list rendering.
+followUpQuestions:
+  - How would you prevent race conditions between requests?
+  - Which ARIA attributes matter for autocomplete?
+  - Where would you virtualize or cache results?
+commonMistakes:
+  - Building styling before keyboard support.
+  - Ignoring stale response handling.
+  - Mixing request orchestration and rendering logic in one component.
+relatedTopics:
+  - debounce-throttle
+  - state-management
+  - performance-optimization
+---
+## Implementation priorities
+
+In a machine-coding round, sequence matters:
+
+1. correct controlled state
+2. accessible interaction model
+3. async safety
+4. polish if time remains
+
+That ordering demonstrates engineering judgment, not just coding speed.

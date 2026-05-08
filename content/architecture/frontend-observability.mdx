@@ -1,0 +1,32 @@
+---
+title: Frontend Observability
+difficulty: senior
+tags:
+  - architecture
+  - observability
+  - production
+question: What does good frontend observability look like in a production application?
+answer: Good frontend observability combines error reporting, performance telemetry, user journey context, and release correlation so teams can explain not just that something failed, but which users were affected, under what conditions, and how the regression entered production.
+followUpQuestions:
+  - What client-side events would you instrument for critical flows?
+  - How do you avoid noisy telemetry that nobody trusts?
+  - What is the difference between analytics and observability?
+commonMistakes:
+  - Logging everything without a debugging strategy.
+  - Tracking errors without build or release metadata.
+  - Collecting metrics that are impossible to connect back to user impact.
+relatedTopics:
+  - core-web-vitals
+  - dashboard-architecture
+  - design-system-boundaries
+---
+## Core pillars
+
+- runtime error visibility
+- performance measurements on key journeys
+- session or trace context for investigation
+- alerting tied to severity and business impact
+
+## Senior answer
+
+The strongest answers talk about decision-making. Telemetry is only valuable if it helps engineers detect regressions, prioritize fixes, and shorten time to root cause.

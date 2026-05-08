@@ -1,0 +1,39 @@
+---
+title: State Management
+difficulty: senior
+tags:
+  - system-design
+  - state
+  - architecture
+question: How do you decide where state should live in a modern frontend application?
+answer: State should live as close as possible to where it is used, and only move upward or outward when multiple consumers, persistence, synchronization, or orchestration requirements justify the wider scope.
+followUpQuestions:
+  - What belongs in server cache versus client store?
+  - How do you prevent global stores from becoming dumping grounds?
+  - When is URL state the right choice?
+commonMistakes:
+  - Centralizing all state for perceived simplicity.
+  - Mixing remote server state with ephemeral UI state without boundaries.
+  - Choosing a library before defining ownership rules.
+relatedTopics:
+  - dashboard-architecture
+  - discriminated-unions
+  - optimistic-updates
+---
+## Decision framework
+
+Ask four questions:
+
+1. Who reads this state?
+2. Who writes it?
+3. Does it need persistence or shareable URLs?
+4. Is it authoritative locally or remotely?
+
+## Practical layering
+
+- component-local for transient UI
+- URL for shareable navigation state
+- remote cache for server-owned data
+- client store for cross-cutting UI workflows that genuinely need it
+
+That level of separation is what interviewers want to hear.

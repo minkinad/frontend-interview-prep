@@ -1,0 +1,34 @@
+---
+title: Frontend Security Basics
+difficulty: senior
+tags:
+  - system-design
+  - security
+  - frontend
+question: What security concerns should frontend engineers reason about even if the backend owns most enforcement?
+answer: Frontend engineers should reason about trust boundaries, token handling, XSS surfaces, CSRF implications, sensitive data exposure, and dependency risk because the client is where unsafe data meets rendering and where many practical attack surfaces become user-visible.
+followUpQuestions:
+  - Why is XSS still one of the most important frontend security topics?
+  - What mistakes happen around token storage and browser persistence?
+  - How should teams evaluate third-party script and dependency risk?
+commonMistakes:
+  - Saying security is purely a backend concern.
+  - Treating client-side validation as real security enforcement.
+  - Ignoring how rendering untrusted content creates direct application risk.
+relatedTopics:
+  - storage-cross-tab-sync
+  - api-client-architecture
+  - frontend-observability
+---
+## Interview framing
+
+Frontend does not own all enforcement, but it absolutely owns many exposure points. Unsafe rendering, weak storage choices, and uncontrolled third-party code can all create real production risk.
+
+## Strong answer
+
+A mature answer stays practical:
+
+- escape and sanitize untrusted content
+- minimize sensitive data exposure
+- understand storage tradeoffs
+- review third-party dependencies and scripts intentionally

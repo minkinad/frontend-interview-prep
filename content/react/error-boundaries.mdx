@@ -1,0 +1,35 @@
+---
+title: Error Boundaries
+difficulty: senior
+tags:
+  - react
+  - resilience
+  - production
+question: What are React error boundaries, and how should they be used in production applications?
+answer: Error boundaries let React catch render-time errors in a subtree and replace the failed UI with a fallback so a localized failure does not always take down the entire application shell, but they do not catch every class of runtime problem.
+followUpQuestions:
+  - Which errors are not caught by error boundaries?
+  - Where should boundaries be placed in a large product UI?
+  - How should boundaries connect to observability and recovery UX?
+commonMistakes:
+  - Assuming error boundaries catch event handler and async callback failures automatically.
+  - Wrapping the whole app in one generic boundary and calling it done.
+  - Showing fallback UI without logging enough context to debug the issue.
+relatedTopics:
+  - frontend-observability
+  - dashboard-architecture
+  - offline-resilience
+---
+## What they solve
+
+Without boundaries, one render failure can unmount large parts of the UI. Boundaries let teams contain failure closer to the affected product surface.
+
+## Senior answer
+
+Good answers connect boundary placement to product topology:
+
+- route shell boundaries
+- widget-level boundaries in dashboards
+- recovery actions for user-owned workflows
+
+That shows operational thinking, not just API recall.

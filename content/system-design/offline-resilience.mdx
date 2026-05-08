@@ -1,0 +1,29 @@
+---
+title: Offline Resilience
+difficulty: senior
+tags:
+  - system-design
+  - resilience
+  - ux
+question: How would you design frontend behavior for unreliable networks or partial offline usage?
+answer: Design around degraded capability by identifying which workflows can be cached, queued, retried, or made read-only offline, then surface data freshness and failure states honestly so the UI stays useful without pretending full consistency still exists.
+followUpQuestions:
+  - Which actions are safe to queue offline and which are not?
+  - How do you communicate stale data without overwhelming users?
+  - What storage and sync concerns appear once writes can be delayed?
+commonMistakes:
+  - Treating offline support as one binary feature flag.
+  - Queuing destructive or conflict-prone actions without reconciliation strategy.
+  - Hiding freshness and sync state from the user.
+relatedTopics:
+  - caching-strategies
+  - optimistic-updates
+  - storage-cross-tab-sync
+---
+## Interview-grade explanation
+
+Offline resilience is usually about prioritization, not fantasy full parity. Some workflows can remain useful with cached read data or queued mutations, while others must degrade to read-only or blocked states.
+
+## Senior signal
+
+Good answers mention conflict resolution, freshness communication, and explicit product decisions about what happens when certainty disappears.

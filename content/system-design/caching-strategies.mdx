@@ -1,0 +1,35 @@
+---
+title: Caching Strategies
+difficulty: senior
+tags:
+  - system-design
+  - caching
+  - data
+question: How do you choose caching strategies in a frontend system?
+answer: Caching strategy depends on data volatility, consistency requirements, user tolerance for staleness, and invalidation complexity, so the right answer is usually a mix of in-memory, persistent, and HTTP-layer caching with explicit freshness rules.
+followUpQuestions:
+  - When is stale-while-revalidate a good fit?
+  - How do optimistic updates interact with cache invalidation?
+  - What data should never be treated as long-lived cacheable state?
+commonMistakes:
+  - Talking about caching as always-good optimization.
+  - Ignoring invalidation and consistency guarantees.
+  - Treating all endpoints as having the same freshness profile.
+relatedTopics:
+  - optimistic-updates
+  - state-management
+  - rendering-strategies
+---
+## Interview framing
+
+A good answer begins with data classes:
+
+- static reference data
+- session-scoped user data
+- highly volatile collaborative data
+
+Different data classes deserve different TTLs, invalidation, and storage layers.
+
+## Senior-level detail
+
+Mention consistency tradeoffs. Fast stale data may be acceptable for analytics widgets but dangerous for balance, permissions, or workflow-critical information.

@@ -1,0 +1,50 @@
+---
+title: Event Delegation
+difficulty: middle
+tags:
+  - browser
+  - dom
+  - events
+question: How does event delegation work, and why is it useful in large frontend applications?
+answer: Event delegation attaches a smaller number of listeners higher in the DOM tree and relies on event bubbling to handle interactions from descendants, which reduces listener churn and works well for dynamic lists or frequently changing content.
+followUpQuestions:
+  - How would you safely identify the intended target inside a delegated handler?
+  - Which browser events do not bubble and therefore need different handling?
+  - When can delegation become harder to maintain than direct listeners?
+commonMistakes:
+  - Assuming every event bubbles the same way.
+  - Forgetting that nested interactive elements can require careful target normalization.
+  - Using delegation without considering accessibility semantics and focus behavior.
+relatedTopics:
+  - browser-lifecycle
+  - performance-optimization
+  - machine-coding
+---
+## Practical explanation
+
+Instead of binding a click listener to every row in a dynamic table, you can bind one listener to the table container and inspect `event.target` or `closest()` to determine which row triggered the interaction.
+
+```ts
+table.addEventListener("click", (event) => {
+  const target = event.target as HTMLElement;
+  const row = target.closest("[data-row-id]");
+
+  if (!row) {
+    return;
+  }
+
+  openDetails(row.getAttribute("data-row-id") ?? "");
+});
+```
+
+## Why it matters
+
+Delegation helps when:
+
+- list items are created and removed often
+- a surface contains hundreds of similar interactive nodes
+- you want one ownership point for behavior
+
+## Production nuance
+
+Delegation is not automatically better. It can become brittle when many nested behaviors compete inside the same subtree. A strong interview answer mentions both the scaling benefit and the maintenance tradeoff.

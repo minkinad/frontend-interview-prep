@@ -1,0 +1,37 @@
+---
+title: Generics
+difficulty: middle
+tags:
+  - typescript
+  - generics
+  - api-design
+question: What problem do generics solve in TypeScript, and how do you know when to introduce them?
+answer: "Generics let you express relationships between input and output types without sacrificing specificity, which is useful when the same abstraction should preserve caller-provided types rather than erase them to a broad union or `unknown`."
+followUpQuestions:
+  - When is a generic unnecessary abstraction?
+  - How do generic constraints improve DX?
+  - What makes a generic hook or utility hard to maintain?
+commonMistakes:
+  - Adding generics when a concrete union would be clearer.
+  - Using unconstrained type parameters that allow invalid shapes.
+  - Forgetting that generic APIs should model relationships, not just add angle brackets.
+relatedTopics:
+  - infer
+  - utility-types
+  - architecture
+---
+## Strong answer
+
+Generics preserve type information across abstraction boundaries. That matters for reusable hooks, data mappers, and component APIs.
+
+```ts
+function firstItem<T>(items: T[]): T | undefined {
+  return items[0];
+}
+```
+
+The point is not syntax. The point is that the caller gets the same element type back.
+
+## Production angle
+
+Good generic APIs are narrow and intention-revealing. If the abstraction becomes hard to read or needs many type parameters, it may be hiding a design problem rather than solving one.

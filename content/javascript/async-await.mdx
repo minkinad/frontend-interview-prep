@@ -1,0 +1,49 @@
+---
+title: Async/Await
+difficulty: middle
+tags:
+  - javascript
+  - async
+  - promises
+question: How does async/await work under the hood, and what tradeoffs does it introduce?
+answer: "`async` functions always return a promise, and `await` pauses the function by splitting execution so the rest continues in a later microtask once the awaited promise settles."
+followUpQuestions:
+  - "Why does `await` inside a loop often hurt throughput?"
+  - How would you handle errors across multiple awaited operations?
+  - "When is `Promise.all` preferable to sequential awaits?"
+commonMistakes:
+  - "Thinking `await` blocks the entire thread."
+  - "Forgetting that `async` wraps non-promise return values."
+  - Serializing work that could run concurrently.
+relatedTopics:
+  - promises
+  - event-loop
+  - performance
+---
+## Under the hood
+
+`async/await` is syntax on top of promises. The readable style is useful, but the scheduling semantics still come from the promise machinery and the microtask queue.
+
+```ts
+async function loadDashboard() {
+  const [profile, widgets] = await Promise.all([
+    fetchProfile(),
+    fetchWidgets(),
+  ]);
+
+  return { profile, widgets };
+}
+```
+
+This example keeps two independent network requests concurrent. A senior answer should call that out explicitly.
+
+## Tradeoffs
+
+- Better readability for linear flows
+- Easier `try/catch` around async boundaries
+- Easy to accidentally serialize independent work
+- Easy to hide missing cancellation and retry strategy
+
+## Production-oriented answer
+
+Do not stop at “it makes async code look synchronous.” Explain that it preserves non-blocking behavior, returns promises, and must be paired with concurrency control, cancellation, and error strategy.

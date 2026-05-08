@@ -1,0 +1,29 @@
+---
+title: Assignability and Variance
+difficulty: senior
+tags:
+  - typescript
+  - type-system
+  - api-design
+question: Why do assignability and variance matter when designing TypeScript component and function APIs?
+answer: Assignability rules determine whether one type can safely stand in for another, and variance describes how subtype relationships behave for containers, callbacks, and generic abstractions, which directly affects whether reusable APIs stay safe or become surprisingly permissive.
+followUpQuestions:
+  - Why can callback parameter types be tricky in UI libraries?
+  - How do generic abstractions accidentally become too broad?
+  - When should a more explicit concrete type beat a clever generic API?
+commonMistakes:
+  - Treating assignability as if it were strict nominal typing.
+  - Designing callback APIs without considering unsafe parameter expectations.
+  - Hiding unclear contracts behind abstract generic helpers.
+relatedTopics:
+  - generics
+  - utility-types
+  - api-contract-modeling
+---
+## Interview framing
+
+This topic often appears indirectly. You may not be asked to define variance formally, but it shows up when discussing callback props, generic utility design, and why certain assignments are allowed or rejected.
+
+## Production value
+
+The practical lesson is clarity. If an API becomes hard to reason about because its assignability rules are subtle, it may be too abstract for the actual product need.

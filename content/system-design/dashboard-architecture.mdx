@@ -1,0 +1,41 @@
+---
+title: Dashboard Architecture
+difficulty: senior
+tags:
+  - system-design
+  - architecture
+  - dashboard
+question: How would you architect a large internal dashboard with many widgets, filters, and data dependencies?
+answer: Start by decomposing the dashboard into bounded feature slices with clear data ownership, shared platform primitives, and an update strategy that minimizes cross-widget coupling while preserving consistent filters and navigation state.
+followUpQuestions:
+  - What state should be global versus local?
+  - How do you prevent one slow widget from blocking the whole dashboard?
+  - What observability would you add for a dashboard surface?
+commonMistakes:
+  - Treating the dashboard as one giant page component.
+  - Putting all widget state into one global store by default.
+  - Ignoring loading isolation and partial failure handling.
+relatedTopics:
+  - state-management
+  - suspense
+  - performance-optimization
+---
+## Architecture outline
+
+Break the system into:
+
+- page shell and layout primitives
+- shared filter and navigation state
+- independently loaded widget modules
+- data access layer with caching and error normalization
+
+## Production concerns
+
+You need:
+
+- graceful partial failure
+- access control boundaries
+- render isolation between widgets
+- performance budgets for both data and bundle size
+
+The strongest answers sound like an operating model, not a component tree diagram.

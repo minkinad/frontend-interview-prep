@@ -1,0 +1,49 @@
+---
+title: Prototype Chain
+difficulty: middle
+tags:
+  - javascript
+  - objects
+  - inheritance
+question: How does the prototype chain work in JavaScript, and what problems does it solve?
+answer: When a property is not found directly on an object, JavaScript walks up its prototype chain until it finds the property or reaches null, enabling method sharing and object delegation.
+followUpQuestions:
+  - "What is the difference between `__proto__`, `prototype`, and `Object.getPrototypeOf`?"
+  - Why are class methods shared across instances?
+  - When is prototype mutation risky in production?
+commonMistakes:
+  - "Mixing up a constructor's `prototype` property with an instance's actual prototype."
+  - Claiming classes introduce a different inheritance system than prototypes.
+  - Ignoring lookup cost and accidental shadowing.
+relatedTopics:
+  - architecture
+  - performance-optimization
+  - memory-leaks
+---
+## Interview-grade explanation
+
+JavaScript object inheritance is based on delegation, not classical copying. Each object can point to another object as its prototype. Property lookup walks that chain.
+
+```ts
+class ButtonModel {
+  click() {
+    return "clicked";
+  }
+}
+
+const instance = new ButtonModel();
+```
+
+`click` is stored on `ButtonModel.prototype`, not copied into every instance. That saves memory and keeps behavior centralized.
+
+## Why interviewers care
+
+This topic tests whether you understand the object model beneath frameworks. It matters when:
+
+- debugging odd property lookup behavior
+- reasoning about instance methods versus object literals
+- avoiding dangerous global prototype patching
+
+## Production nuance
+
+Prototype changes at runtime are usually a bad idea because they make behavior implicit and harder to reason about. In application code, prefer explicit composition or class-based method sharing. The value of knowing prototypes is mostly understanding how the language works under abstractions.

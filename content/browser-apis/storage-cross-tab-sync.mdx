@@ -1,0 +1,38 @@
+---
+title: Storage and Cross-Tab Synchronization
+difficulty: senior
+tags:
+  - browser
+  - storage
+  - state
+question: How would you use browser storage and cross-tab communication safely in a frontend product?
+answer: Use browser storage for persistence of non-sensitive client-owned state, and combine it with storage events or BroadcastChannel when multiple tabs need eventual consistency without introducing a backend dependency for simple synchronization.
+followUpQuestions:
+  - "What is the difference between `localStorage`, `sessionStorage`, IndexedDB, and in-memory state?"
+  - What types of data should not be stored in browser storage?
+  - How would you resolve stale data when one tab mutates shared preferences?
+commonMistakes:
+  - "Storing sensitive tokens or large server caches blindly in `localStorage`."
+  - Forgetting storage reads and writes can fail or be blocked.
+  - Assuming cross-tab updates are transactional and perfectly ordered.
+relatedTopics:
+  - state-management
+  - caching-strategies
+  - architecture
+---
+## Decision model
+
+Use storage based on data shape and lifecycle:
+
+- `sessionStorage` for tab-scoped transient persistence
+- `localStorage` for small durable preferences
+- IndexedDB for larger structured offline-capable data
+- memory for fast ephemeral UI state
+
+## Cross-tab consistency
+
+For lightweight sync such as theme, dismissed banners, or filter presets, the `storage` event or `BroadcastChannel` is often enough. For critical workflow data, the source of truth should still live on the server.
+
+## Senior answer
+
+The right answer balances convenience with security, consistency, and failure handling. Browser storage is a useful client primitive, not a replacement for domain-level data ownership.

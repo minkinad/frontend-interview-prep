@@ -1,0 +1,34 @@
+---
+title: Design System Rollout Strategy
+difficulty: senior
+tags:
+  - system-design
+  - design-system
+  - org-design
+question: How would you roll out a design system across multiple frontend teams without stalling delivery?
+answer: Rollout should be incremental, with a stable primitive layer, migration guidance, compatibility windows, and clear ownership rules, so teams can adopt the system along product work rather than through a risky big-bang rewrite.
+followUpQuestions:
+  - "What should be standardized first: tokens, primitives, or full feature components?"
+  - How do you prevent the design system from becoming a central bottleneck?
+  - What metrics show whether adoption is improving product delivery?
+commonMistakes:
+  - Starting with a full rewrite mandate.
+  - Shipping abstractions before ownership and support expectations are clear.
+  - Measuring success only by component count instead of developer and product outcomes.
+relatedTopics:
+  - design-system-boundaries
+  - microfrontends
+  - feature-boundaries
+---
+## Practical rollout model
+
+The safest path is usually:
+
+1. tokens and visual language
+2. primitive components with accessibility guarantees
+3. migration playbooks and codemods where justified
+4. selective higher-level components only where patterns are truly shared
+
+## Senior answer
+
+This is as much organizational design as UI engineering. Strong answers talk about incentives, support, compatibility, and how to reduce adoption friction.

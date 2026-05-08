@@ -1,0 +1,33 @@
+---
+title: API Contract Modeling
+difficulty: senior
+tags:
+  - typescript
+  - api-design
+  - architecture
+question: How would you model API contracts in TypeScript so the frontend stays safe as backend schemas evolve?
+answer: Model transport shapes, validation boundaries, and domain-facing mapped types separately so backend drift is isolated near the edge rather than leaking loosely typed payload assumptions through the entire UI codebase.
+followUpQuestions:
+  - Why is using generated types alone often not enough?
+  - Where should transport-to-domain mapping happen?
+  - How do optional backend fields create subtle frontend bugs?
+commonMistakes:
+  - Passing raw API shapes directly through the component tree.
+  - Assuming compile-time types guarantee runtime payload validity.
+  - Mixing server-owned nullability and frontend-friendly domain models everywhere.
+relatedTopics:
+  - api-client-architecture
+  - any-vs-unknown
+  - discriminated-unions
+---
+## Interview framing
+
+Good frontend contract modeling separates concerns:
+
+- transport schema from the wire
+- validation or parsing at the boundary
+- domain model optimized for product logic
+
+## Why this matters
+
+If raw transport shapes leak everywhere, every backend inconsistency becomes a UI concern. Strong answers emphasize containment, mapping, and explicit nullability handling.

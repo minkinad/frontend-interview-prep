@@ -1,0 +1,36 @@
+---
+title: Form State Architecture
+difficulty: senior
+tags:
+  - react
+  - forms
+  - state
+question: How do you design form state architecture in React without creating brittle or over-centralized code?
+answer: Model form state around ownership and validation boundaries, keeping field-local concerns close to inputs while centralizing only the submission, cross-field rules, and persistence concerns that genuinely need orchestration.
+followUpQuestions:
+  - When is controlled input state the right choice versus uncontrolled approaches?
+  - How do async validation and server errors fit into the model?
+  - What causes large enterprise forms to become hard to maintain?
+commonMistakes:
+  - Putting every tiny field interaction into one giant global store.
+  - Treating validation as only a UI concern rather than a contract boundary.
+  - Mixing dirty tracking, network state, and field values without clear separation.
+relatedTopics:
+  - state-management
+  - api-contract-modeling
+  - accessibility
+---
+## Interview-grade framing
+
+Forms expose architectural quality quickly because they combine local interaction detail with cross-field rules, async submission, validation, and error handling.
+
+## Strong answer
+
+A senior answer usually mentions:
+
+- field ownership
+- validation timing
+- submission lifecycle
+- persistence and recovery strategy
+
+That is more valuable than naming one specific form library.

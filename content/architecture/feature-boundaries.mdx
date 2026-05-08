@@ -1,0 +1,33 @@
+---
+title: Feature Boundaries
+difficulty: senior
+tags:
+  - architecture
+  - modularity
+  - scaling
+question: How do you define frontend feature boundaries so a codebase stays scalable as product scope grows?
+answer: Good feature boundaries group code by domain behavior and ownership rather than by file type alone, keeping UI, state, and business rules close enough to change together while pushing generic primitives into shared layers only when reuse is real.
+followUpQuestions:
+  - What signs show that a codebase is over-centralized?
+  - "How do you decide whether logic belongs in `shared`, `feature`, or `entity` layers?"
+  - When does extracting a shared abstraction create more harm than value?
+commonMistakes:
+  - Organizing everything by technical type with no product ownership boundary.
+  - Moving code into shared folders too early.
+  - Creating generic abstractions that hide product intent.
+relatedTopics:
+  - design-system-boundaries
+  - dashboard-architecture
+  - state-management
+---
+## Practical model
+
+A scalable frontend codebase usually needs:
+
+- domain-facing feature modules
+- entities or models with stable language
+- a restrained shared layer for primitives and utilities
+
+## What interviewers want
+
+They want to hear how architecture supports change. Strong boundaries reduce blast radius, clarify ownership, and keep teams from editing the same files for unrelated work.

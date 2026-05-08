@@ -1,0 +1,35 @@
+---
+title: Kanban Board Machine Coding
+difficulty: senior
+tags:
+  - machine-coding
+  - react
+  - architecture
+question: How would you approach a kanban board machine-coding round with drag-and-drop, optimistic updates, and many cards?
+answer: Start by modeling board state explicitly, separating board shell from column and card units, then implement core interactions with keyboard-safe drag semantics, optimistic reordering, and rendering boundaries that keep large boards responsive.
+followUpQuestions:
+  - How would you preserve performance with many columns and cards?
+  - What state belongs locally versus in a shared store?
+  - How would you handle rollback if a card move fails on the server?
+commonMistakes:
+  - Spending too much time on visual polish before interaction correctness.
+  - Ignoring keyboard accessibility and focus management.
+  - Coupling drag logic, rendering, and persistence into one component.
+relatedTopics:
+  - optimistic-updates
+  - state-management
+  - performance-optimization
+---
+## Implementation order
+
+In an interview, the best sequence is:
+
+1. define data model and card identity
+2. render stable columns and cards
+3. implement move operations
+4. add optimistic persistence and rollback
+5. improve performance and accessibility
+
+## Senior signal
+
+The difference between a mid-level and senior answer is usually architecture. Senior candidates talk about update boundaries, rollback strategy, keyboard interaction, and how to keep the board operable under scale.

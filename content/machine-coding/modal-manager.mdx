@@ -1,0 +1,34 @@
+---
+title: Modal Manager Machine Coding
+difficulty: middle
+tags:
+  - machine-coding
+  - accessibility
+  - react
+question: How would you implement a reusable modal manager in an interview setting?
+answer: Start with focus trapping, escape handling, portal rendering, scroll locking, and a clean ownership model for opening and closing modals, then expose a small API that supports multiple modal variants without turning the system into a global tangle.
+followUpQuestions:
+  - How do you manage stacked modals safely?
+  - What accessibility guarantees should a modal provide by default?
+  - When should modal state stay local instead of going into a global manager?
+commonMistakes:
+  - Building the visual shell before keyboard and focus behavior.
+  - Forgetting to restore focus to the triggering element.
+  - Centralizing every dialog in one global registry without clear ownership.
+relatedTopics:
+  - design-system-boundaries
+  - state-management
+  - browser-apis
+---
+## Interview priorities
+
+For modal tasks, correctness beats styling. A good implementation should prioritize:
+
+- focus management
+- dismissal semantics
+- layering and portal behavior
+- a minimal but clear API surface
+
+## Strong answer
+
+A senior-level answer explains not only how to render a modal, but how to keep modal ownership understandable as the product grows.

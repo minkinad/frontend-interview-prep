@@ -1,0 +1,36 @@
+---
+title: Rendering and Data Waterfalls
+difficulty: senior
+tags:
+  - performance
+  - rendering
+  - data
+question: What are rendering or data waterfalls in frontend apps, and how do you reduce them?
+answer: Waterfalls happen when rendering or data dependencies are sequenced unnecessarily so later work cannot begin until earlier work completes, causing avoidable latency across route loads, widget shells, or nested component trees.
+followUpQuestions:
+  - How do nested data dependencies create slow dashboards?
+  - When is parallel fetching safe, and when does it create other problems?
+  - How can route-level architecture reduce waterfalls?
+commonMistakes:
+  - Measuring only one API request instead of the full dependency chain.
+  - Hiding waterfalls behind loading spinners rather than removing the sequencing.
+  - Treating every dependency as if it must wait for the previous one.
+relatedTopics:
+  - suspense
+  - dashboard-architecture
+  - code-splitting-bundle-strategy
+---
+## Core problem
+
+A waterfall is often not one slow thing. It is many individually acceptable steps forced into a bad order.
+
+## Common sources
+
+- parent fetch before child fetch
+- route shell before widget loading
+- code chunk load before knowing the next dependency
+- auth or config fetch blocking unrelated content
+
+## Production answer
+
+The right fix is architectural: parallelize where possible, move shared dependencies earlier, and choose boundaries that allow progressive rendering instead of all-or-nothing waits.

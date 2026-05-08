@@ -1,0 +1,36 @@
+---
+title: Context and Re-renders
+difficulty: senior
+tags:
+  - react
+  - context
+  - performance
+question: Why can React Context cause broad re-renders, and how do you prevent it from becoming a performance problem?
+answer: Context updates notify all consuming descendants for that provider value, so if a large tree reads a frequently changing object, render work can spread much wider than intended unless the value shape and provider boundaries are designed carefully.
+followUpQuestions:
+  - Why does splitting context often work better than one global provider?
+  - How do stable identities affect context consumers?
+  - When should context be replaced with local state, selectors, or an external store?
+commonMistakes:
+  - Treating context as a free replacement for all state management.
+  - Passing one large mutable object through a top-level provider.
+  - Optimizing consumers before fixing provider boundaries and update frequency.
+relatedTopics:
+  - state-management
+  - memoization
+  - feature-boundaries
+---
+## Interview-grade framing
+
+Context is a dependency injection mechanism with update propagation semantics. It is excellent for theme, auth session shape, locale, or stable configuration. It becomes risky when used as a high-frequency global event bus.
+
+## Common fixes
+
+- split providers by concern
+- keep frequently changing state closer to consumers
+- stabilize provider values when appropriate
+- use external stores or selector-based subscriptions for hot paths
+
+## Senior answer
+
+The best answer focuses on blast radius. The performance issue is usually not that context exists, but that the ownership boundary and update frequency were chosen poorly.

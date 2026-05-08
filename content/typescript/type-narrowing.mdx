@@ -1,0 +1,29 @@
+---
+title: Type Narrowing
+difficulty: middle
+tags:
+  - typescript
+  - narrowing
+  - safety
+question: How does TypeScript type narrowing work, and why is it important in application code?
+answer: Type narrowing refines a broader type into a safer, more specific branch based on runtime checks such as discriminants, property existence, truthiness, or custom type guards, which lets UI logic stay expressive without giving up safety.
+followUpQuestions:
+  - What makes a custom type guard trustworthy or unsafe?
+  - Why is narrowing important at API and storage boundaries?
+  - How does narrowing interact with discriminated unions?
+commonMistakes:
+  - Using type assertions where a real guard should exist.
+  - Forgetting that narrowings are scoped to control-flow paths.
+  - Writing guards that claim more than they actually check.
+relatedTopics:
+  - discriminated-unions
+  - any-vs-unknown
+  - utility-types
+---
+## Practical explanation
+
+Most application code lives at trust boundaries: network responses, URL params, form input, storage, or optional props. Narrowing is what turns those broad inputs into reliable domain data.
+
+## Senior signal
+
+Strong candidates mention that good narrowing is not only about satisfying the compiler. It is part of making runtime assumptions explicit and reviewable.

@@ -1,0 +1,64 @@
+---
+title: Event Loop
+difficulty: middle
+tags:
+  - javascript
+  - async
+  - browser
+question: How does the JavaScript event loop schedule synchronous code, macrotasks, and microtasks?
+answer: JavaScript runs synchronous work first, then flushes the microtask queue before taking the next macrotask, which is why promise callbacks run before timers scheduled in the same tick.
+followUpQuestions:
+  - What is the difference between a task and a microtask in browsers?
+  - Why can an infinite microtask chain block rendering?
+  - How does React scheduling interact with the event loop?
+commonMistakes:
+  - Saying JavaScript executes timers immediately after their delay expires.
+  - Forgetting that the microtask queue is drained before the next macrotask.
+  - Ignoring that rendering generally happens between tasks, not in the middle of a long task.
+relatedTopics:
+  - promises
+  - async-await
+  - rendering
+---
+## Mental model
+
+The browser gives JavaScript a single main-thread call stack. Work enters that stack from multiple queues. Your synchronous code runs first. When the stack becomes empty, the runtime drains the microtask queue, and only then pulls the next macrotask.
+
+In practice:
+
+1. Run the current script.
+2. Drain all pending microtasks.
+3. Let the browser paint if it has a rendering opportunity.
+4. Pick the next macrotask such as `setTimeout`, DOM events, or message channel callbacks.
+
+## Why this matters in interviews
+
+Interviewers want to see whether you can predict observable behavior without guesswork. This shows up in:
+
+- race conditions between `Promise.then` and `setTimeout`
+- UI starvation caused by long synchronous work
+- React update batching and post-render effects
+
+```ts
+console.log("script");
+
+setTimeout(() => console.log("timeout"), 0);
+
+Promise.resolve()
+  .then(() => console.log("promise-1"))
+  .then(() => console.log("promise-2"));
+
+console.log("end");
+```
+
+The order is `script`, `end`, `promise-1`, `promise-2`, `timeout`.
+
+## Senior-level nuance
+
+The event loop is not just a trivia topic. It affects product behavior:
+
+- A long task can delay input responsiveness and cause poor INP.
+- A large microtask chain can delay painting even if each callback looks small.
+- Scheduling strategy matters when you split CPU-heavy work for dashboards, editors, or search UIs.
+
+When explaining it, tie the concept back to responsiveness, rendering, and debugability.

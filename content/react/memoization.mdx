@@ -1,0 +1,33 @@
+---
+title: Memoization
+difficulty: middle
+tags:
+  - react
+  - performance
+  - memoization
+question: "When do `React.memo`, `useMemo`, and `useCallback` help, and when are they noise?"
+answer: Memoization helps only when it avoids work that is both expensive and likely to repeat with stable inputs; otherwise it adds indirection, memory retention, and debugging overhead with little value.
+followUpQuestions:
+  - "Why can unstable object props defeat `React.memo`?"
+  - What are the hidden costs of caching values?
+  - How would you explain memoization to a team that overuses it?
+commonMistakes:
+  - Using memoization as a default style rule.
+  - Forgetting that dependency arrays must still be correct.
+  - "Assuming `useCallback` makes a function faster by itself."
+relatedTopics:
+  - performance-optimization
+  - rendering
+  - state-management
+---
+## Interview answer
+
+Memoization is a cache. It trades memory and complexity for less repeated work. That is beneficial when:
+
+- recomputation is expensive
+- prop identity stability matters for child bailouts
+- the interaction is performance-sensitive
+
+## When it is noise
+
+If the work is cheap, the subtree is small, or dependencies change every render, memoization gives little or no benefit. In production code, clarity often beats speculative caching.

@@ -1,0 +1,36 @@
+---
+title: Microfrontends
+difficulty: senior
+tags:
+  - system-design
+  - microfrontends
+  - org-design
+question: When are microfrontends justified, and what costs do they bring?
+answer: Microfrontends are justified when organizational autonomy and independent delivery constraints outweigh the added complexity of runtime integration, shared dependency governance, UX consistency, and operational overhead.
+followUpQuestions:
+  - How do you avoid design system drift across microfrontends?
+  - What belongs in the host shell versus federated modules?
+  - When would a modular monolith be a better answer?
+commonMistakes:
+  - Pitching microfrontends as a default scaling pattern.
+  - Ignoring shared runtime duplication and coordination cost.
+  - Talking only about build tooling instead of ownership boundaries.
+relatedTopics:
+  - architecture
+  - dashboard-architecture
+  - state-management
+---
+## Interview posture
+
+Microfrontends solve team-boundary problems more than pure UI problems. If the org does not have independent domain ownership pressure, the complexity is usually hard to justify.
+
+## Real costs
+
+- duplicate dependencies
+- inconsistent UX if governance is weak
+- harder cross-cutting changes
+- more operational and observability complexity
+
+## Better answer than buzzwords
+
+Often the right path is a modular monolith with strict package boundaries, shared primitives, and independent deployment only where it truly pays off.

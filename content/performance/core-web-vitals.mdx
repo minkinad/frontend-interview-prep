@@ -1,0 +1,31 @@
+---
+title: Core Web Vitals
+difficulty: middle
+tags:
+  - performance
+  - web-vitals
+  - metrics
+question: How would you explain Core Web Vitals to a frontend interview panel?
+answer: Core Web Vitals are user-centric metrics that capture loading, responsiveness, and visual stability, so they are useful because they tie technical decisions directly to perceived experience rather than abstract benchmark scores.
+followUpQuestions:
+  - What affects LCP most often on frontend teams?
+  - How do long tasks affect INP?
+  - Why does CLS often come from avoidable layout instability?
+commonMistakes:
+  - Listing metrics without explaining what user pain they represent.
+  - Optimizing synthetic scores while ignoring real-user monitoring.
+  - Focusing only on network and ignoring main-thread cost.
+relatedTopics:
+  - event-loop
+  - rendering-strategies
+  - performance-optimization
+---
+## Interview-grade answer
+
+Talk in terms of experience:
+
+- LCP: how quickly the main content feels available
+- INP: how responsive interactions feel
+- CLS: how visually stable the page is
+
+Then connect those metrics to concrete levers such as bundle size, image policy, long tasks, and reserved layout space.

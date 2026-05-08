@@ -1,0 +1,36 @@
+---
+title: List Virtualization
+difficulty: middle
+tags:
+  - performance
+  - ui
+  - rendering
+question: When is list virtualization the right solution, and what tradeoffs does it introduce?
+answer: List virtualization is the right solution when large collections make rendering or DOM size a bottleneck, but it introduces complexity around measurement, scrolling behavior, accessibility, and interaction assumptions that are trivial with fully rendered lists.
+followUpQuestions:
+  - What signals tell you virtualization is worth the complexity?
+  - How do dynamic row heights complicate implementation?
+  - What accessibility concerns show up in virtualized tables or feeds?
+commonMistakes:
+  - Virtualizing before measuring whether DOM size is actually the problem.
+  - Forgetting that search, keyboard navigation, and screen readers may behave differently.
+  - Treating virtualization as a substitute for fixing expensive row rendering.
+relatedTopics:
+  - data-table
+  - performance-optimization
+  - browser-lifecycle
+---
+## Interview framing
+
+Virtualization reduces the number of mounted nodes, which can significantly improve scroll performance and update cost on large lists.
+
+## Tradeoffs
+
+- more complex measurement logic
+- possible scroll-jump issues
+- accessibility and testing complexity
+- harder assumptions about full DOM availability
+
+## Strong answer
+
+A mature answer mentions both the win and the cost. Virtualization is powerful, but it is not free infrastructure.

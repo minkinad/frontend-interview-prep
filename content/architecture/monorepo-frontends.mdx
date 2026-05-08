@@ -1,0 +1,34 @@
+---
+title: Monorepo Strategy for Frontend Platforms
+difficulty: senior
+tags:
+  - architecture
+  - monorepo
+  - scaling
+question: How do you decide whether a frontend organization should use a monorepo, and what constraints matter most?
+answer: A monorepo is valuable when teams share primitives, tooling, and release automation deeply enough that coordinated visibility and reuse outweigh the cost of repository scale, dependency governance, and build complexity.
+followUpQuestions:
+  - What problems does a monorepo solve better than many repos?
+  - How do package boundaries prevent the repo from becoming one giant implicit app?
+  - When is a polyrepo a better operational fit?
+commonMistakes:
+  - Treating monorepo adoption as purely a tooling decision.
+  - Ignoring ownership boundaries once everything lives in one repository.
+  - Assuming a monorepo automatically improves reuse quality.
+relatedTopics:
+  - feature-boundaries
+  - microfrontends
+  - design-system-rollout
+---
+## Practical framing
+
+Monorepos help when shared infrastructure is real:
+
+- design systems
+- lint and build standards
+- typed client packages
+- shared domain models
+
+## Senior answer
+
+The important question is not whether monorepos are fashionable. It is whether the organization can maintain strong package boundaries, fast enough tooling, and clear ownership once code becomes colocated.

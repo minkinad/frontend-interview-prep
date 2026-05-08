@@ -1,0 +1,34 @@
+---
+title: Accessibility at Scale
+difficulty: senior
+tags:
+  - system-design
+  - accessibility
+  - design-system
+question: How do you make accessibility reliable across a large frontend platform rather than treating it as a one-off QA step?
+answer: Accessibility becomes reliable when semantic defaults, keyboard behavior, contrast rules, focus management, and testing expectations are embedded into shared primitives, review culture, and delivery workflows instead of depending on last-minute manual fixes.
+followUpQuestions:
+  - What accessibility concerns belong in a design system versus feature code?
+  - How do you prevent accessibility regressions during rapid product development?
+  - Which parts still require product-specific review even with strong primitives?
+commonMistakes:
+  - Treating accessibility as a post-build audit only.
+  - Assuming a component library automatically guarantees accessible product flows.
+  - Focusing on ARIA labels while missing interaction semantics and focus behavior.
+relatedTopics:
+  - design-system-boundaries
+  - modal-manager
+  - data-table
+---
+## Platform mindset
+
+Accessibility at scale is a systems problem. Teams need safe defaults, reusable primitives, and review mechanisms that make the accessible path the easiest path.
+
+## Senior signal
+
+Strong answers mention both:
+
+- shared platform guarantees
+- product-level responsibility for real user journeys
+
+That separation is what keeps accessibility from degrading as the codebase grows.

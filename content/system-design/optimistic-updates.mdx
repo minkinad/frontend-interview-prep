@@ -1,0 +1,35 @@
+---
+title: Optimistic Updates
+difficulty: senior
+tags:
+  - system-design
+  - ux
+  - consistency
+question: What are optimistic updates, and what design risks do they introduce?
+answer: Optimistic updates update the UI before the server confirms success to reduce perceived latency, but they require rollback, conflict handling, and clear ownership of temporary versus confirmed state.
+followUpQuestions:
+  - Which actions are poor candidates for optimistic UI?
+  - How do you reconcile server corrections after local optimism?
+  - What telemetry would you add around optimistic failures?
+commonMistakes:
+  - Applying optimistic UI to every mutation.
+  - Forgetting error rollback and duplicate-submission handling.
+  - Ignoring collaborative conflicts and eventual consistency.
+relatedTopics:
+  - caching-strategies
+  - state-management
+  - rendering-strategies
+---
+## When it works well
+
+Optimism is strongest when:
+
+- success rate is high
+- rollback is understandable
+- user value from instant feedback is meaningful
+
+Examples include toggles, likes, simple task status changes, and list reordering with conflict strategy.
+
+## Senior answer
+
+Explain both UX benefit and correctness cost. That balance is the real interview signal.

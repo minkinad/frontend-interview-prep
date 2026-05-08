@@ -1,0 +1,39 @@
+---
+title: Reconciliation
+difficulty: senior
+tags:
+  - react
+  - rendering
+  - internals
+question: What is React reconciliation, and how does it decide what to update?
+answer: Reconciliation is React's process for comparing the previous and next element trees to determine the minimal set of UI updates, relying heavily on element type and keys to preserve or discard subtree state.
+followUpQuestions:
+  - Why do unstable keys cause state bugs?
+  - When does React remount instead of updating?
+  - How does reconciliation differ from direct DOM diffing?
+commonMistakes:
+  - Describing reconciliation as a generic DOM diff without mentioning component identity.
+  - Treating keys as only a warning-suppression mechanism.
+  - Ignoring how state preservation depends on position and identity.
+relatedTopics:
+  - rendering
+  - memoization
+  - hydration
+---
+## High-signal explanation
+
+React first compares elements, not raw DOM nodes. Identity comes from element type plus key. If those change, React often throws away the previous subtree and mounts a new one.
+
+## Why keys matter
+
+Stable keys let React match previous children with next children. That preserves local state and avoids incorrect reordering bugs. Index keys are risky when the list can be inserted into, sorted, or filtered.
+
+## Production framing
+
+In interview answers, connect reconciliation to real bugs:
+
+- lost input focus
+- wrong item state after reordering
+- unnecessary remounts that reset expensive child state
+
+That shows you understand behavior, not just terminology.

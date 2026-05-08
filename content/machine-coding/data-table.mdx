@@ -1,0 +1,34 @@
+---
+title: Data Table Machine Coding
+difficulty: middle
+tags:
+  - machine-coding
+  - ui
+  - accessibility
+question: How would you implement an interview-ready data table with sorting, filtering, pagination, and selection?
+answer: Build the table around a clear state model for sorting, filters, pagination, and selected rows, then layer accessibility, empty states, loading states, and controlled APIs before adding polish.
+followUpQuestions:
+  - Which parts of table state should be URL-driven?
+  - How would you avoid rerendering the whole table on small interactions?
+  - When should filtering happen client-side versus server-side?
+commonMistakes:
+  - Treating the table as a purely visual problem.
+  - Forgetting semantic table structure and keyboard behavior.
+  - Mixing fetched data, derived rows, and view state in one unstructured object.
+relatedTopics:
+  - state-management
+  - code-splitting-bundle-strategy
+  - browser-lifecycle
+---
+## Interview framing
+
+Tables are common because they expose engineering judgment quickly. They test data modeling, derived state, accessibility, and performance in one exercise.
+
+## Good answer
+
+Call out:
+
+- semantic HTML where possible
+- clear derived-state boundaries
+- memoization only where measured or obviously justified
+- server-side pagination when datasets get large or queryable

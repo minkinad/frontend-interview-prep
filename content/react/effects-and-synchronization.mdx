@@ -1,0 +1,34 @@
+---
+title: Effects and Synchronization
+difficulty: senior
+tags:
+  - react
+  - effects
+  - synchronization
+question: What is the right mental model for React effects, and why are they so often misused?
+answer: Effects exist to synchronize React state with external systems such as subscriptions, DOM APIs, timers, or network lifecycles, but they are often misused for derived data or event logic that should stay in render or handlers instead.
+followUpQuestions:
+  - How do you know an effect is unnecessary?
+  - Why do stale closures show up so often in effects?
+  - What cleanup guarantees should an effect provide?
+commonMistakes:
+  - Using effects to derive values that could be computed during render.
+  - Treating dependency arrays as knobs to suppress reruns instead of correctness constraints.
+  - Starting side effects without cleanup discipline.
+relatedTopics:
+  - hooks-internals
+  - memory-leaks
+  - rendering
+---
+## Interview-grade explanation
+
+The useful question is not "when does `useEffect` run?" but "what external system am I synchronizing with?" If there is no external system, an effect may be the wrong tool.
+
+## Strong production answer
+
+Talk about:
+
+- subscriptions and teardown
+- timers and abortable async work
+- why derived data belongs in render
+- why dependency correctness matters more than trying to force fewer reruns

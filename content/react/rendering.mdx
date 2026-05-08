@@ -1,0 +1,37 @@
+---
+title: Rendering Model
+difficulty: middle
+tags:
+  - react
+  - rendering
+  - performance
+question: What actually happens when a React component renders?
+answer: Rendering means React calls your component function to produce the next UI description, then compares it to prior output, and later commits the necessary changes, so render itself is computation rather than direct DOM mutation.
+followUpQuestions:
+  - What is the difference between render phase and commit phase?
+  - Why can a component render even if the DOM does not change?
+  - Which operations are unsafe during render?
+commonMistakes:
+  - Saying render means immediate DOM update.
+  - Ignoring that React may render and discard work before commit.
+  - Performing side effects during render.
+relatedTopics:
+  - reconciliation
+  - performance-optimization
+  - suspense
+---
+## Practical explanation
+
+When state or props change, React schedules work. During render phase, React executes components and builds the next tree. During commit phase, it applies the final changes and runs layout-related lifecycle hooks.
+
+## Interviewer signal
+
+This question checks whether you understand why:
+
+- `console.log` in a component can run more often than visible updates
+- memoization targets render cost, not commit cost directly
+- side effects belong in effects, event handlers, or external systems
+
+## Production habit
+
+A clean answer explicitly separates pure computation from side effects. That is the mental model behind reliable React code.

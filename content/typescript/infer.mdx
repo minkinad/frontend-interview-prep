@@ -1,0 +1,35 @@
+---
+title: infer
+difficulty: senior
+tags:
+  - typescript
+  - infer
+  - conditional-types
+question: "What does `infer` do in TypeScript conditional types, and when is it useful?"
+answer: "`infer` lets TypeScript capture part of a matched type inside a conditional type so you can extract and reuse that inner type instead of manually indexing or duplicating structure assumptions."
+followUpQuestions:
+  - "How does `infer` work with function return types?"
+  - Why can deeply nested conditional types hurt maintainability?
+  - When should you prefer a built-in utility type over custom inference?
+commonMistakes:
+  - "Treating `infer` as runtime behavior."
+  - Using complex conditional types where a simpler explicit type would be clearer.
+  - Forgetting that distributive behavior can change results on unions.
+relatedTopics:
+  - mapped-types
+  - utility-types
+  - generics
+---
+## Interview explanation
+
+`infer` is most useful when you need to pull a type out of a larger shape.
+
+```ts
+type AsyncResult<T> = T extends Promise<infer Value> ? Value : T;
+```
+
+`AsyncResult<Promise<string>>` becomes `string`.
+
+## Senior signal
+
+Do not oversell cleverness. In production code, `infer` is valuable when it removes duplication and keeps public types aligned with implementation contracts. If the resulting type logic becomes unreadable, it is usually a net loss.

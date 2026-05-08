@@ -1,0 +1,34 @@
+---
+title: API Client Architecture
+difficulty: senior
+tags:
+  - system-design
+  - architecture
+  - api
+question: How would you design a frontend API client layer for a growing product with many teams and services?
+answer: Build a client layer that centralizes transport concerns such as auth, retries, error normalization, and tracing, while keeping domain-specific mapping close to features so the abstraction stays useful without becoming a monolithic SDK bottleneck.
+followUpQuestions:
+  - What belongs in a shared HTTP layer versus feature modules?
+  - How do you model typed errors and partial failures?
+  - When should backend-for-frontend patterns change the client architecture?
+commonMistakes:
+  - Putting all domain logic into one global API utility.
+  - Returning raw transport responses everywhere.
+  - Hiding important failure modes behind overly generic abstractions.
+relatedTopics:
+  - caching-strategies
+  - state-management
+  - frontend-observability
+---
+## Layering approach
+
+Separate:
+
+- transport primitives
+- auth and instrumentation concerns
+- domain mapping
+- feature consumption
+
+## Why it matters
+
+As products grow, the client layer becomes a reliability surface. Strong answers mention consistency, typed failures, observability, and how to avoid turning shared infrastructure into a central bottleneck.

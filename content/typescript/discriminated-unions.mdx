@@ -1,0 +1,37 @@
+---
+title: Discriminated Unions
+difficulty: senior
+tags:
+  - typescript
+  - unions
+  - state-modeling
+question: Why are discriminated unions valuable for frontend state management?
+answer: Discriminated unions let you model mutually exclusive states explicitly, which improves exhaustiveness checking and prevents impossible UI combinations like showing data and loading errors as true at the same time.
+followUpQuestions:
+  - "How does exhaustiveness checking work with `never`?"
+  - Why are boolean flag combinations weaker than union states?
+  - Where do discriminated unions help in API and reducer design?
+commonMistakes:
+  - Modeling async state with many unrelated booleans.
+  - Forgetting to narrow on the discriminant before accessing fields.
+  - Using unions without a stable discriminant property.
+relatedTopics:
+  - state-management
+  - generics
+  - architecture
+---
+## Real-world example
+
+```ts
+type RequestState<T> =
+  | { status: "idle" }
+  | { status: "loading" }
+  | { status: "success"; data: T }
+  | { status: "error"; message: string };
+```
+
+This prevents invalid combinations and makes UI branches more honest.
+
+## Interview value
+
+This question is often a proxy for whether you model state intentionally. Strong candidates talk about impossible states, reducer safety, and maintainable component logic.

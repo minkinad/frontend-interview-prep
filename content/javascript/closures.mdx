@@ -1,0 +1,58 @@
+---
+title: Closures
+difficulty: middle
+tags:
+  - javascript
+  - scope
+  - memory
+question: What is a closure, and why does it matter in production frontend code?
+answer: A closure is a function that retains access to variables from its lexical scope even after the outer function has returned, which is powerful for encapsulation but can also retain memory longer than expected.
+followUpQuestions:
+  - Why do stale closures happen in React event handlers and effects?
+  - When can closures cause memory retention problems?
+  - How would you explain lexical scope versus dynamic scope?
+commonMistakes:
+  - Defining closures as a special syntax instead of a runtime behavior.
+  - Ignoring the memory implications of retaining references.
+  - Missing that every function technically closes over its surrounding scope.
+relatedTopics:
+  - memory-leaks
+  - hooks-internals
+  - debounce-throttle
+---
+## Core explanation
+
+Closures exist because functions capture bindings from the scope where they were created. That makes private state and factory patterns possible.
+
+```ts
+function createCounter() {
+  let value = 0;
+
+  return {
+    increment() {
+      value += 1;
+      return value;
+    },
+    getValue() {
+      return value;
+    },
+  };
+}
+```
+
+`increment` and `getValue` both keep access to `value` even after `createCounter` has finished.
+
+## Where this becomes interview-relevant
+
+In production code, closures appear everywhere:
+
+- event handlers
+- debounced callbacks
+- selectors and memoized functions
+- custom hooks
+
+The important part is not naming them. It is reasoning about what data a function captured and whether that data can become stale or unnecessarily retained.
+
+## Production angle
+
+Closures are useful when you want local encapsulated state without exposing mutation. They are dangerous when a callback keeps references to large objects, DOM nodes, or outdated state snapshots. A strong answer connects closures to behavior and lifecycle, not just to textbook examples.

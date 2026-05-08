@@ -1,0 +1,36 @@
+---
+title: Code Splitting and Bundle Strategy
+difficulty: senior
+tags:
+  - performance
+  - bundling
+  - delivery
+question: How do you design a code splitting strategy for a large frontend application?
+answer: Start by aligning split boundaries with navigation, feature ownership, and interaction cost so users load only the code needed for their current path while preserving good caching behavior and avoiding excessive fragmentation.
+followUpQuestions:
+  - Why can over-splitting hurt performance instead of helping it?
+  - Which dependencies should stay in shared chunks?
+  - How would you validate that a split strategy improved real user experience?
+commonMistakes:
+  - Splitting aggressively without looking at request overhead and cache reuse.
+  - Focusing only on initial bundle size and ignoring interaction latency after navigation.
+  - Letting rarely used heavy libraries leak into the main path.
+relatedTopics:
+  - rendering-strategies
+  - suspense
+  - core-web-vitals
+---
+## Interview-grade framing
+
+Good code splitting is product-aware. Routes, feature modules, admin-only tools, editors, charting libraries, and machine-coding playgrounds rarely need to ship together.
+
+## What to optimize for
+
+- fast initial route load
+- high cache hit rates for stable shared code
+- minimal blocking JavaScript on common user journeys
+- predictable prefetch behavior for likely next actions
+
+## Production answer
+
+Mention that bundle strategy is not just build tooling. It is an interaction design decision tied to navigation patterns, dependency boundaries, and performance budgets.

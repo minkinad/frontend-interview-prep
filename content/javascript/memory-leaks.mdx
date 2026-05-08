@@ -1,0 +1,44 @@
+---
+title: Memory Leaks
+difficulty: senior
+tags:
+  - javascript
+  - memory
+  - debugging
+question: What causes memory leaks in frontend applications, and how would you investigate them?
+answer: A memory leak happens when objects remain reachable even though the application no longer needs them, commonly due to forgotten listeners, retained closures, caches without eviction, or detached DOM references.
+followUpQuestions:
+  - How would you inspect leaks with Chrome DevTools heap snapshots?
+  - Why can stale subscriptions leak both memory and behavior?
+  - How do React effects contribute to retention bugs?
+commonMistakes:
+  - Equating every high memory usage pattern with a leak.
+  - Focusing only on DOM nodes and ignoring JS object graphs.
+  - Skipping reproducible profiling steps.
+relatedTopics:
+  - closures
+  - performance-optimization
+  - hooks-internals
+---
+## What interviewers want
+
+They want to know whether you can reason about object reachability, not whether you memorized one browser panel.
+
+## Typical sources
+
+- event listeners not removed on unmount
+- timers or intervals left running
+- maps or caches with unbounded growth
+- closures holding large response payloads
+- detached DOM nodes retained by references
+
+## Investigation flow
+
+1. Reproduce the suspect workflow repeatedly.
+2. Compare heap snapshots before and after.
+3. Look for retained objects that should have been collectible.
+4. Trace retaining paths back to listeners, caches, closures, or global state.
+
+## Senior signal
+
+A strong answer distinguishes leak from churn. Temporary allocations can be noisy but healthy. The problem is retained memory that keeps growing across interactions. Pair the diagnosis with prevention patterns such as cleanup discipline, bounded caches, and effect ownership rules.

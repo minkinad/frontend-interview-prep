@@ -1,0 +1,38 @@
+---
+title: Hooks Internals
+difficulty: senior
+tags:
+  - react
+  - hooks
+  - internals
+question: Why must hooks be called unconditionally and in the same order on every render?
+answer: React tracks hook state by call order within a component, so conditional or reordered hook calls break the mapping between stored state slots and your source code.
+followUpQuestions:
+  - Why does React not identify hooks by variable name?
+  - How do stale closures interact with hooks?
+  - "What is the difference between `useRef` and `useState` in how updates affect rendering?"
+commonMistakes:
+  - Treating the rules of hooks as stylistic instead of structural.
+  - Forgetting that custom hooks are subject to the same ordering model.
+  - Oversimplifying hooks as just syntactic sugar for classes.
+relatedTopics:
+  - rendering
+  - closures
+  - state-management
+---
+## Internal model
+
+React associates each hook call with an internal slot on the fiber. On the next render it expects the same sequence, otherwise the wrong state can be read back.
+
+## Why this matters in real code
+
+The rules of hooks protect invariants. They are not lint trivia. If your component branches before a hook call, later hooks shift position and React can no longer reconcile state correctly.
+
+## Good production answer
+
+Mention both:
+
+- positional state tracking
+- closure semantics around captured values inside effects and callbacks
+
+That combination shows genuine understanding rather than rote memorization.

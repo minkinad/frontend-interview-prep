@@ -1,0 +1,34 @@
+---
+title: Image Loading Strategy
+difficulty: middle
+tags:
+  - performance
+  - media
+  - delivery
+question: How would you design an image loading strategy for a production frontend application?
+answer: A good image strategy combines responsive sizing, modern formats, lazy loading where appropriate, reserved layout space, and prioritization for above-the-fold media so visual quality, loading speed, and stability stay balanced instead of optimized in isolation.
+followUpQuestions:
+  - Which images should be eagerly loaded and which should be deferred?
+  - How do responsive `srcset` and sizing decisions affect bandwidth?
+  - Why do image decisions strongly influence LCP and CLS?
+commonMistakes:
+  - Lazy loading every image including the primary hero asset.
+  - Serving oversized desktop images to mobile viewports.
+  - Forgetting aspect-ratio reservation and causing layout shifts.
+relatedTopics:
+  - core-web-vitals
+  - rendering-strategies
+  - code-splitting-bundle-strategy
+---
+## Core goals
+
+An image pipeline should optimize for:
+
+- fast primary content visibility
+- stable layout
+- acceptable bandwidth across devices
+- graceful quality tradeoffs
+
+## Production angle
+
+This topic is not only about `<img>` attributes. It is about content prioritization, delivery budgets, and understanding which assets are user-critical versus decorative.

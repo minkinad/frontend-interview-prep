@@ -1,0 +1,32 @@
+---
+title: Multi-step Form Machine Coding
+difficulty: middle
+tags:
+  - machine-coding
+  - forms
+  - state
+question: How would you approach a multi-step form machine-coding task under interview constraints?
+answer: Start with a clear step model, persistent draft state, validation boundaries per step, and predictable navigation rules, then layer submission, review, and recovery behavior instead of building the entire UI shell before the workflow logic is stable.
+followUpQuestions:
+  - How do you persist progress without corrupting partially valid data?
+  - Which validation rules belong per-step versus at final submission?
+  - How would you recover from refresh or navigation loss?
+commonMistakes:
+  - Hardcoding navigation flow into scattered button handlers.
+  - Mixing transient UI state and domain draft state without boundaries.
+  - Spending interview time on polish before workflow correctness exists.
+relatedTopics:
+  - form-state-architecture
+  - storage-cross-tab-sync
+  - api-contract-modeling
+---
+## Good implementation order
+
+1. define step state and transitions
+2. implement validation ownership
+3. persist or recover draft safely
+4. connect final submission lifecycle
+
+## Why this is a useful interview task
+
+It reveals how you structure workflow state, validation, and recoverability under time pressure. Those are strong signals for real product engineering, not just coding speed.

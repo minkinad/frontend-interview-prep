@@ -1,0 +1,33 @@
+---
+title: Hoisting and Temporal Dead Zone
+difficulty: middle
+tags:
+  - javascript
+  - scope
+  - fundamentals
+question: What gets hoisted in JavaScript, and what is the temporal dead zone?
+answer: Declarations are processed before execution, but `let` and `const` remain uninitialized until their declaration is evaluated, creating the temporal dead zone where access throws instead of yielding a usable value.
+followUpQuestions:
+  - Why does `var` behave differently from `let` and `const`?
+  - What is hoisted for function declarations versus function expressions?
+  - Why does the temporal dead zone reduce certain classes of bugs?
+commonMistakes:
+  - Saying variables are physically moved in the source code.
+  - Claiming `let` and `const` are not hoisted at all.
+  - Forgetting that initialization timing is different from declaration processing.
+relatedTopics:
+  - closures
+  - event-loop
+  - typescript
+---
+## Core model
+
+Hoisting is best understood as an environment setup phase before execution starts. Bindings are registered first, then the code runs line by line.
+
+## Why TDZ matters
+
+The temporal dead zone makes invalid early access fail fast. That catches bugs that `var` would silently turn into `undefined` reads, which are harder to reason about in larger codebases.
+
+## Production angle
+
+This topic matters less for trivia than for debugging. Engineers who understand binding creation and initialization timing can explain scope issues more precisely and avoid incorrect folklore about how the runtime behaves.

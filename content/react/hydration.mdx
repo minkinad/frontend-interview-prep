@@ -1,0 +1,36 @@
+---
+title: Hydration
+difficulty: senior
+tags:
+  - react
+  - rendering
+  - nextjs
+question: What is hydration, and why do hydration mismatches happen?
+answer: Hydration is the process where client-side React attaches event handlers and resumes control over server-rendered HTML, and mismatches happen when the client renders different output from what the server produced.
+followUpQuestions:
+  - "Why do `Date.now()` and random values often cause hydration issues?"
+  - How do you isolate client-only behavior safely?
+  - What is the user impact of hydration delays on large pages?
+commonMistakes:
+  - Thinking hydration means re-rendering everything from scratch.
+  - Forgetting that deterministic markup is required between server and client.
+  - Blaming hydration for every rendering bug without checking data consistency.
+relatedTopics:
+  - server-components
+  - suspense
+  - rendering-strategies
+---
+## What happens
+
+The browser receives HTML first, then client React loads and attaches logic to that markup. This is why users can see content before interactivity is fully available.
+
+## Common mismatch causes
+
+- non-deterministic values in render
+- browser-only APIs used during server render
+- locale or timezone differences
+- conditional markup that diverges between server and client
+
+## Senior answer
+
+Connect hydration to real tradeoffs: faster first paint is useful, but shipping too much client JavaScript can delay interactivity and worsen user experience.

@@ -1,0 +1,33 @@
+---
+title: Memory vs CPU Performance Tradeoffs
+difficulty: senior
+tags:
+  - performance
+  - memory
+  - architecture
+question: How do you reason about memory versus CPU tradeoffs in frontend optimization?
+answer: Frontend optimization is often a trade between retaining more data to avoid recomputation and doing more computation to keep memory usage lower, so the right choice depends on interaction patterns, device constraints, data size, and user-perceived latency.
+followUpQuestions:
+  - Why can memoization improve CPU cost but worsen memory behavior?
+  - When does caching become a liability on low-end devices?
+  - How would you explain this tradeoff in a design review?
+commonMistakes:
+  - Talking about performance as if only CPU time matters.
+  - Adding caches without eviction or workload analysis.
+  - Ignoring device diversity and long-session memory growth.
+relatedTopics:
+  - memoization
+  - caching-strategies
+  - memory-leaks
+---
+## Interview framing
+
+Many frontend optimizations are not free wins. A cache, virtualized measurement table, or precomputed index may reduce CPU work while increasing retained memory and lifecycle complexity.
+
+## Production signal
+
+Strong candidates explain that the right tradeoff depends on product shape:
+
+- a dashboard used all day has different memory constraints than a marketing page
+- a mobile-heavy audience changes acceptable memory budgets
+- a rarely repeated interaction may not justify retained caches at all

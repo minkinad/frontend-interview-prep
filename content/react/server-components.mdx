@@ -1,0 +1,41 @@
+---
+title: Server Components
+difficulty: senior
+tags:
+  - react
+  - nextjs
+  - architecture
+question: What problem do React Server Components solve, and what are their tradeoffs?
+answer: Server Components let you render part of the component tree on the server so you can keep non-interactive logic and data dependencies out of the client bundle, but they add boundary complexity and require disciplined separation of server and client concerns.
+followUpQuestions:
+  - What code can and cannot run in a server component?
+  - How do server and client components compose?
+  - Why do Server Components not replace client state management?
+commonMistakes:
+  - Describing them as the same thing as SSR.
+  - Assuming they eliminate hydration entirely.
+  - Ignoring data ownership and boundary debugging complexity.
+relatedTopics:
+  - hydration
+  - rendering-strategies
+  - architecture
+---
+## Core value
+
+Server Components reduce shipped JavaScript by moving non-interactive rendering work and data access off the client. That is attractive for content-heavy surfaces and dashboard shells.
+
+## Tradeoffs
+
+- more boundary concepts
+- serialization constraints across server-client edges
+- different debugging ergonomics
+- not a fit for highly interactive leaf components
+
+## Production answer
+
+A strong answer distinguishes:
+
+- SSR: render HTML on the server for a request
+- Server Components: keep certain components server-only in the component model
+
+Those can coexist, but they solve different problems.

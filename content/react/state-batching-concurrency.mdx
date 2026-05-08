@@ -1,0 +1,37 @@
+---
+title: State Batching and Concurrent Rendering
+difficulty: senior
+tags:
+  - react
+  - concurrency
+  - rendering
+question: How do React state batching and concurrent rendering change the way you reason about updates?
+answer: React can batch multiple updates into a single render and may start, pause, discard, or reprioritize render work before commit, so you should reason about state updates declaratively rather than assuming every setter causes an immediate visible DOM change.
+followUpQuestions:
+  - Why are functional state updates safer in dependent update flows?
+  - What does it mean for render work to be interruptible?
+  - How do urgent and non-urgent updates differ in user experience terms?
+commonMistakes:
+  - Assuming every `setState` call causes an immediate render on its own.
+  - Writing code that depends on synchronous visual effects after scheduling state.
+  - Explaining concurrency as multithreaded DOM mutation.
+relatedTopics:
+  - rendering
+  - suspense
+  - performance-optimization
+---
+## Core model
+
+React schedules work, it does not promise immediate DOM mutation after each setter call. Batching reduces redundant work, and concurrent rendering gives React more flexibility to prioritize responsiveness.
+
+## Why interviewers ask this
+
+They want to know whether you understand why:
+
+- multiple updates can collapse into one render
+- stale reads happen if you assume synchronous state transitions
+- some render work can be prepared and then abandoned before commit
+
+## Production value
+
+This matters when designing interactions under load. Good answers connect scheduling behavior to responsiveness, form UX, list filtering, and large dashboard surfaces.

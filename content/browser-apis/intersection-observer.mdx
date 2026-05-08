@@ -1,0 +1,38 @@
+---
+title: Intersection Observer
+difficulty: middle
+tags:
+  - browser
+  - apis
+  - performance
+question: What problem does Intersection Observer solve, and when is it better than scroll event handlers?
+answer: Intersection Observer lets the browser report visibility threshold changes for elements relative to a root container, which is usually more efficient and easier to reason about than manually polling visibility from high-frequency scroll handlers.
+followUpQuestions:
+  - Which use cases are a natural fit for Intersection Observer?
+  - How do threshold and root margin affect behavior?
+  - When can scroll handlers still be the better choice?
+commonMistakes:
+  - Using scroll listeners for lazy loading when intersection signals would be simpler.
+  - Forgetting to disconnect observers when ownership ends.
+  - Assuming observer callbacks fire every frame with pixel-perfect accuracy.
+relatedTopics:
+  - browser-lifecycle
+  - list-virtualization
+  - code-splitting-bundle-strategy
+---
+## Practical use cases
+
+Intersection Observer is a strong fit for:
+
+- image and media lazy loading
+- infinite scroll sentinels
+- analytics for impressions
+- activating sections in a docs sidebar
+
+## Why interviews ask it
+
+It tests whether you can choose the right browser primitive instead of defaulting to main-thread polling for every viewport-related behavior.
+
+## Production angle
+
+The value is not just performance. The API also simplifies ownership. Visibility-driven features become event-like and declarative instead of mixing geometry reads into high-frequency scroll code.

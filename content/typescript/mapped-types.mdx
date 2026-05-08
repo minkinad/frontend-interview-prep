@@ -1,0 +1,37 @@
+---
+title: Mapped Types
+difficulty: middle
+tags:
+  - typescript
+  - mapped-types
+  - utility
+question: What are mapped types, and where do they show up in real frontend code?
+answer: Mapped types transform one object type into another by iterating over keys, which makes them useful for state variants, form models, API normalization, and building utility helpers like optional or readonly projections.
+followUpQuestions:
+  - How do key remapping and modifiers work?
+  - When do mapped types become too implicit?
+  - How are utility types built from mapped types?
+commonMistakes:
+  - Using mapped types where a normal interface would be more readable.
+  - Forgetting optional and readonly modifiers can be added or removed.
+  - Confusing mapped types with runtime object transformation.
+relatedTopics:
+  - utility-types
+  - generics
+  - discriminated-unions
+---
+## Practical value
+
+Mapped types help keep derived types in sync with source types.
+
+```ts
+type Nullable<T> = {
+  [Key in keyof T]: T[Key] | null;
+};
+```
+
+This pattern appears in loading states, editable forms, and partial backend payload modeling.
+
+## Interview note
+
+Explain where the abstraction pays off. Interviewers care less about syntax memorization than about modeling discipline.

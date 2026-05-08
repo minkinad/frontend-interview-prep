@@ -1,0 +1,34 @@
+---
+title: AbortController and Request Cancellation
+difficulty: senior
+tags:
+  - browser
+  - networking
+  - async
+question: How does AbortController improve frontend networking and effect cleanup?
+answer: AbortController gives you an explicit cancellation signal for fetches and other async workflows, which helps prevent wasted work, stale updates, and leaked activity when users navigate away or trigger newer requests that supersede older ones.
+followUpQuestions:
+  - Why is cancellation important in autocomplete and live search flows?
+  - What is the difference between ignoring stale responses and actually aborting work?
+  - How should cancellation interact with retries and optimistic UI?
+commonMistakes:
+  - Letting outdated requests complete even after they no longer matter.
+  - Treating cancellation as only a network optimization rather than a correctness tool.
+  - Forgetting to distinguish aborted requests from real failures in UX.
+relatedTopics:
+  - effects-and-synchronization
+  - autocomplete-search
+  - api-client-architecture
+---
+## Why it matters
+
+Without cancellation, applications often do extra work and race old responses against newer user intent. That can lead to stale suggestions, flickering states, or unnecessary server load.
+
+## Strong answer
+
+A mature explanation mentions both:
+
+- resource efficiency
+- correctness of UI state transitions
+
+That is the real senior-level value of cancellation primitives.

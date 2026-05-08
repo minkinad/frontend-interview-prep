@@ -1,0 +1,42 @@
+---
+title: React Performance Optimization
+difficulty: senior
+tags:
+  - react
+  - performance
+  - profiling
+question: How do you approach React performance optimization without cargo-culting memoization?
+answer: Start by measuring where time is actually spent, then reduce unnecessary renders, expensive computations, and large commits only where they materially affect user experience.
+followUpQuestions:
+  - What can React DevTools Profiler tell you?
+  - How do list virtualization and code splitting fit into this?
+  - Why can over-memoization make a codebase worse?
+commonMistakes:
+  - "Applying `memo` or `useMemo` everywhere before measuring."
+  - Focusing on render counts instead of user-perceived latency.
+  - Ignoring architecture problems such as oversized state ownership.
+relatedTopics:
+  - memoization
+  - rendering
+  - dashboard-architecture
+---
+## Optimization order
+
+Strong engineers optimize in this order:
+
+1. Identify the laggy interaction.
+2. Measure render and commit cost.
+3. Reduce unnecessary work at the right boundary.
+4. Re-measure.
+
+## Common levers
+
+- colocate state to shrink update blast radius
+- split large components
+- virtualize long lists
+- defer non-urgent updates
+- memoize only expensive stable paths
+
+## Senior framing
+
+The best answer emphasizes tradeoffs. Optimization adds complexity, so it should be justified by measured wins.

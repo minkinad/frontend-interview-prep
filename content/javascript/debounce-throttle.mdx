@@ -1,0 +1,40 @@
+---
+title: Debounce and Throttle
+difficulty: middle
+tags:
+  - javascript
+  - performance
+  - events
+question: What is the difference between debounce and throttle, and when would you choose each?
+answer: Debounce delays execution until events stop firing for a window of time, while throttle limits execution to at most once per interval, making debounce fit search inputs and throttle fit continuous streams like scroll or resize.
+followUpQuestions:
+  - Why is cancellation important for debounced work in React?
+  - When can throttling still overload the main thread?
+  - How would you implement trailing versus leading behavior?
+commonMistakes:
+  - Using debounce for scroll handlers that need continuous updates.
+  - Forgetting to cancel pending work on unmount.
+  - Treating rate limiting as a replacement for real rendering optimization.
+relatedTopics:
+  - event-loop
+  - performance-optimization
+  - closures
+---
+## Core distinction
+
+Debounce is about waiting for quiet. Throttle is about enforcing a maximum frequency.
+
+```ts
+export function debounce<T extends (...args: unknown[]) => void>(fn: T, delay: number) {
+  let timeoutId: ReturnType<typeof setTimeout> | undefined;
+
+  return (...args: Parameters<T>) => {
+    window.clearTimeout(timeoutId);
+    timeoutId = window.setTimeout(() => fn(...args), delay);
+  };
+}
+```
+
+## Production nuance
+
+These utilities reduce invocation frequency, but they do not make heavy work cheap. If each handler execution is expensive, the UI can still jank. Good answers combine debounce or throttle with render splitting, memoization, or moving work off the critical path.
