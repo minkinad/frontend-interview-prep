@@ -16,8 +16,8 @@ export default async function SearchPage() {
     <PageShell className="space-y-10">
       <Breadcrumbs items={[{ href: "/", label: <LocalizedText en="Home" ru="Главная" /> }, { label: <LocalizedText en="Search" ru="Поиск" /> }]} />
       <div className="space-y-3">
-        <h1 className="text-4xl font-semibold tracking-tight"><LocalizedText en="Search" ru="Поиск" /></h1>
-        <p className="max-w-3xl text-lg leading-8 text-muted-foreground">
+        <h1 className="text-3xl font-semibold tracking-tight sm:text-4xl"><LocalizedText en="Search" ru="Поиск" /></h1>
+        <p className="max-w-3xl text-base leading-7 text-muted-foreground sm:text-lg sm:leading-8">
           <LocalizedText en="Full-text search across prompts, answers, tags, and related topics. Static export compatible, zero server runtime." ru="Полнотекстовый поиск по вопросам, ответам, тегам и связанным темам. Совместимо со статическим экспортом, без серверного рантайма." />
         </p>
       </div>

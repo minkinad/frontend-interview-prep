@@ -48,8 +48,8 @@ export default async function RoadmapDetailPage({ params }: { params: Promise<{ 
       <section className="space-y-6">
         <div className="space-y-3">
           <Badge variant="accent"><LocalizedText en={roadmap.timeToComplete} ru={roadmap.timeToCompleteRu} /></Badge>
-          <h1 className="text-4xl font-semibold tracking-tight"><LocalizedText en={roadmap.title} ru={roadmap.titleRu} /></h1>
-          <p className="max-w-3xl text-lg leading-8 text-muted-foreground"><LocalizedText en={roadmap.summary} ru={roadmap.summaryRu} /></p>
+          <h1 className="text-3xl font-semibold tracking-tight sm:text-4xl"><LocalizedText en={roadmap.title} ru={roadmap.titleRu} /></h1>
+          <p className="max-w-3xl text-base leading-7 text-muted-foreground sm:text-lg sm:leading-8"><LocalizedText en={roadmap.summary} ru={roadmap.summaryRu} /></p>
         </div>
         <Card>
           <CardHeader>

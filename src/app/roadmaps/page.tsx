@@ -17,8 +17,8 @@ export default function RoadmapsPage() {
     <PageShell className="space-y-10">
       <Breadcrumbs items={[{ href: "/", label: <LocalizedText en="Home" ru="Главная" /> }, { label: <LocalizedText en="Roadmaps" ru="Роадмапы" /> }]} />
       <div className="space-y-3">
-        <h1 className="text-4xl font-semibold tracking-tight"><LocalizedText en="Roadmaps" ru="Роадмапы" /></h1>
-        <p className="max-w-3xl text-lg leading-8 text-muted-foreground">
+        <h1 className="text-3xl font-semibold tracking-tight sm:text-4xl"><LocalizedText en="Roadmaps" ru="Роадмапы" /></h1>
+        <p className="max-w-3xl text-base leading-7 text-muted-foreground sm:text-lg sm:leading-8">
           <LocalizedText en="Focused preparation tracks aligned with the signal expected from junior to senior frontend interviews." ru="Сфокусированные треки подготовки, соответствующие ожиданиям от junior до senior frontend-интервью." />
         </p>
       </div>

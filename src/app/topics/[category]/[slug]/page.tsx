@@ -64,7 +64,7 @@ export default async function TopicDetailPage({
             { label: question.title },
           ]}
         />
-        <section className="grid gap-10 lg:grid-cols-[minmax(0,1fr)_320px]">
+        <section className="grid gap-8 lg:grid-cols-[minmax(0,1fr)_320px] lg:gap-10">
           <article className="min-w-0">
             <div className="space-y-6 border-b border-border pb-8">
               <div className="flex flex-wrap gap-2">
@@ -73,8 +73,8 @@ export default async function TopicDetailPage({
                 <Badge variant="outline"><LocalizedText en={question.readingTimeText} ru={`${question.readingTimeMinutes} мин чтения`} /></Badge>
               </div>
               <div className="space-y-4">
-                <h1 className="max-w-4xl text-4xl font-semibold tracking-tight">{question.title}</h1>
-                <p className="max-w-3xl text-lg leading-8 text-muted-foreground">{question.question}</p>
+                <h1 className="max-w-4xl text-3xl font-semibold tracking-tight sm:text-4xl">{question.title}</h1>
+                <p className="max-w-3xl text-base leading-7 text-muted-foreground sm:text-lg sm:leading-8">{question.question}</p>
               </div>
             </div>
             <div className="prose-content mt-8">{question.mdx}</div>

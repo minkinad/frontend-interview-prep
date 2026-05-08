@@ -45,8 +45,8 @@ export default async function TopicCategoryPage({ params }: { params: Promise<{ 
         ]}
       />
       <div className="space-y-3">
-        <h1 className="text-4xl font-semibold tracking-tight"><LocalizedText en={meta.title} ru={meta.titleRu} /></h1>
-        <p className="max-w-3xl text-lg leading-8 text-muted-foreground"><LocalizedText en={meta.description} ru={meta.descriptionRu} /></p>
+        <h1 className="text-3xl font-semibold tracking-tight sm:text-4xl"><LocalizedText en={meta.title} ru={meta.titleRu} /></h1>
+        <p className="max-w-3xl text-base leading-7 text-muted-foreground sm:text-lg sm:leading-8"><LocalizedText en={meta.description} ru={meta.descriptionRu} /></p>
       </div>
       <div className="grid gap-4 md:grid-cols-2 xl:grid-cols-3">
         {questions.map((question) => (

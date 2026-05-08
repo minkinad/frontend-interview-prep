@@ -155,6 +155,7 @@ select {
 .prose-content ul,
 .prose-content ol {
   @apply mt-4 text-foreground/82;
+  overflow-wrap: anywhere;
 }
 
 .prose-content ul,
@@ -183,12 +184,18 @@ select {
 }
 
 .prose-content table {
-  @apply mt-6 w-full border-collapse text-left text-sm;
+  @apply mt-6 block w-full overflow-x-auto border-collapse text-left text-sm;
 }
 
 .prose-content th,
 .prose-content td {
   @apply border border-border px-3 py-2 align-top;
+}
+
+.prose-content img,
+.prose-content video,
+.prose-content iframe {
+  @apply h-auto max-w-full;
 }
 
 .hljs {

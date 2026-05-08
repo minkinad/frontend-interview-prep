@@ -19,8 +19,8 @@ export default async function TopicsPage() {
     <PageShell className="space-y-10">
       <Breadcrumbs items={[{ href: "/", label: <LocalizedText en="Home" ru="Главная" /> }, { label: <LocalizedText en="Topics" ru="Темы" /> }]} />
       <div className="space-y-3">
-        <h1 className="text-4xl font-semibold tracking-tight"><LocalizedText en="Topics" ru="Темы" /></h1>
-        <p className="max-w-3xl text-lg leading-8 text-muted-foreground">
+        <h1 className="text-3xl font-semibold tracking-tight sm:text-4xl"><LocalizedText en="Topics" ru="Темы" /></h1>
+        <p className="max-w-3xl text-base leading-7 text-muted-foreground sm:text-lg sm:leading-8">
           <LocalizedText en="A structured question bank across JavaScript, React, TypeScript, browser internals, system design, and machine coding." ru="Структурированный банк вопросов по JavaScript, React, TypeScript, внутренностям браузера, системному дизайну и machine coding." />
         </p>
       </div>

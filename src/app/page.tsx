@@ -18,7 +18,7 @@ export default async function HomePage() {
   const systemDesignQuestions = questions.filter((question) => question.category === "system-design").slice(0, 3);
 
   return (
-    <PageShell className="space-y-20">
+    <PageShell className="space-y-14 sm:space-y-20">
       <Hero />
 
       <section className="space-y-8">
@@ -114,7 +114,7 @@ export default async function HomePage() {
       <section className="grid gap-6 lg:grid-cols-[1.2fr_1fr]">
         <Card className="surface-grid overflow-hidden">
           <CardHeader>
-            <CardTitle className="flex items-center gap-2 text-2xl">
+            <CardTitle className="flex items-center gap-2 text-xl sm:text-2xl">
               <Workflow className="size-5 text-primary" />
               <LocalizedText en="Interview Mode" ru="Режим интервью" />
             </CardTitle>
@@ -123,7 +123,7 @@ export default async function HomePage() {
             </CardDescription>
           </CardHeader>
           <CardContent>
-            <Button asChild>
+            <Button asChild className="w-full sm:w-auto">
               <Link href="/interview">
                 <LocalizedText en="Start simulation" ru="Начать симуляцию" />
                 <ArrowRight className="size-4" />
@@ -133,7 +133,7 @@ export default async function HomePage() {
         </Card>
         <Card>
           <CardHeader>
-            <CardTitle className="flex items-center gap-2 text-2xl">
+            <CardTitle className="flex items-center gap-2 text-xl sm:text-2xl">
               <Layers3 className="size-5 text-primary" />
               <LocalizedText en="System Design Focus" ru="Фокус на системный дизайн" />
             </CardTitle>

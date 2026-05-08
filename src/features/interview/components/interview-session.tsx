@@ -44,19 +44,19 @@ export function InterviewSession({ questions }: { questions: InterviewQuestion[]
             <p className="text-sm text-muted-foreground">
               {index + 1} / {questions.length} {language === "ru" ? "вопросов" : "questions"} · {progress}% {language === "ru" ? "завершено" : "complete"}
             </p>
-            <CardTitle className="max-w-3xl text-2xl">{activeQuestion.question}</CardTitle>
+            <CardTitle className="max-w-3xl text-xl sm:text-2xl">{activeQuestion.question}</CardTitle>
             <div className="flex flex-wrap gap-2 text-sm text-muted-foreground">
               <span>{language === "ru" ? topicMeta[activeQuestion.category].titleRu : topicMeta[activeQuestion.category].title}</span>
               <span>•</span>
               <span>{activeQuestion.difficulty}</span>
             </div>
           </div>
-          <div className="flex gap-3">
-            <Button variant="outline" onClick={handleRestart}>
+          <div className="flex w-full flex-col gap-3 sm:flex-row lg:w-auto">
+            <Button variant="outline" className="w-full sm:w-auto" onClick={handleRestart}>
               <RotateCcw className="size-4" />
               {language === "ru" ? "Сначала" : "Restart"}
             </Button>
-            <Button asChild variant="ghost">
+            <Button asChild variant="ghost" className="w-full sm:w-auto">
               <Link href={activeQuestion.url}>{language === "ru" ? "Открыть полный материал" : "Open full article"}</Link>
             </Button>
           </div>
@@ -77,12 +77,12 @@ export function InterviewSession({ questions }: { questions: InterviewQuestion[]
 
           <div className="flex flex-wrap gap-3">
             {!revealed ? (
-              <Button onClick={handleReveal}>
+              <Button className="w-full sm:w-auto" onClick={handleReveal}>
                 <Eye className="size-4" />
                 {language === "ru" ? "Показать ответ" : "Reveal answer"}
               </Button>
             ) : null}
-            <Button variant="outline" onClick={handleNext}>
+            <Button variant="outline" className="w-full sm:w-auto" onClick={handleNext}>
               {language === "ru" ? "Следующий вопрос" : "Next question"}
               <ArrowRight className="size-4" />
             </Button>
